@@ -213,9 +213,9 @@ const picker = (lang) => {
 <div class="picker__stage">
 <div class="v3 blueprint" data-v3>
 <div class="v3__canvas" data-v3-canvas aria-hidden="true"></div>
-<p class="v3__tip" data-v3-tip hidden></p>
+<p class="v3__cap" data-v3-cap hidden></p>
 <p class="visually-hidden">${esc(t.v3label)}</p>
-<div class="v3__bar"><p class="v3__hint">${esc(t.v3hint)}</p><button type="button" class="chip v3__btn" data-v3-explode aria-pressed="false">${esc(t.v3open)}</button></div>
+<div class="v3__bar"><p class="v3__hint">${esc(t.v3hint)}</p></div>
 </div>
 <p class="picker__note">${esc(t.sumNote)}</p>
 </div>
@@ -236,7 +236,7 @@ const picker = (lang) => {
 
 const pickerData = (lang) => {
   const t = DATA.T[lang];
-  return { L: L(lang), phone: DATA.phone, fix: DATA.fix, devices: DATA.devices, parts: DATA.parts || {}, t: { none: t.none, hi: t.hi, lD: t.lD, lB: t.lB, lM: t.lM, lF: t.lF, v3open: t.v3open, v3close: t.v3close } };
+  return { L: L(lang), phone: DATA.phone, fix: DATA.fix, devices: DATA.devices, parts: DATA.parts || {}, t: { none: t.none, hi: t.hi, lD: t.lD, lB: t.lB, lM: t.lM, lF: t.lF } };
 };
 
 // ---------- JSON-LD ----------

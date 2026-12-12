@@ -1,7 +1,7 @@
 // FixPoint: the 3D device in the picker. Loaded only when the picker scrolls into view.
-// Every model is built from code (no downloads): drag to rotate, tap a part to pick the repair,
-// "Take apart" explodes the device so the inner parts can be reached.
-// It talks to site.js through two events on [data-picker]: 'fp:state' (in) and 'fp:part' (out).
+// Every model is built from code (no downloads) and can be turned by dragging. Choosing a repair
+// in the menu takes the device apart and moves in on the matching part.
+// site.js sends the current choice as the 'fp:state' event on [data-picker].
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
@@ -13,12 +13,12 @@ const L = D.L;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const coarse = matchMedia('(pointer: coarse)').matches;
 
-// Which repair a part stands for, per device. Parts not listed are shown but not selectable.
-const FIXMAP = {
-  phone: { glass: 'screen', screen: 'screen', battery: 'battery', port: 'port', camera: 'cam', board: 'other', back: 'other' },
-  tablet: { glass: 'screen', screen: 'screen', battery: 'battery', port: 'port', board: 'other', back: 'other' },
-  laptop: { screen: 'screen', lid: 'screen', battery: 'battery', keyboard: 'key', fan: 'heat', ssd: 'data', ram: 'slow', board: 'boot', trackpad: 'other' },
-  pc: { fan: 'heat', cooler: 'heat', ssd: 'data', ram: 'slow', psu: 'boot', board: 'boot', gpu: 'other' },
+// Which parts to show for each repair chosen in the menu. Repairs not listed (software, other) show the whole device.
+const FOCUS = {
+  phone: { screen: ['glass', 'screen'], battery: ['battery'], port: ['port'], cam: ['camera'], water: ['board'], data: ['board'] },
+  tablet: { screen: ['glass', 'screen'], battery: ['battery'], port: ['port'], water: ['board'], data: ['board'] },
+  laptop: { screen: ['screen'], battery: ['battery'], key: ['keyboard'], heat: ['fan'], slow: ['ram', 'ssd'], data: ['ssd'], boot: ['board'] },
+  pc: { heat: ['fan', 'cooler'], slow: ['ram', 'ssd'], data: ['ssd'], boot: ['psu', 'board'] },
 };
 const PINK = new THREE.Color('#ff3d9a');
 const AMBER = new THREE.Color('#ffae42');
@@ -390,8 +390,7 @@ function lookFor(dev, brand, model) {
 
 // ---------- scene ----------
 const host = stage.querySelector('[data-v3-canvas]');
-const tip = stage.querySelector('[data-v3-tip]');
-const btn = stage.querySelector('[data-v3-explode]');
+const cap = stage.querySelector('[data-v3-cap]');
 let renderer;
 try {
   renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
@@ -431,61 +430,61 @@ controls.maxPolarAngle = 2.2;
 if (coarse) renderer.domElement.style.touchAction = 'pan-y';
 
 // ---------- state ----------
-let cur = null; // { dev, lookKey, group, parts, spin, meshes, dA, dE, center }
+let cur = null;
 let state = window.__fpState || { dev: null, brand: null, model: null, sel: [] };
-let explode = 0, explodeTo = 0, enter = 1, hover = null, idleAt = 0;
+let explode = 0, explodeTo = 0, enter = 1, idleAt = 0, down = false;
+let focus = new Set(), focusC = null, focusD = 0;
+const fit = (r) => r / Math.sin(THREE.MathUtils.degToRad(camera.fov / 2)) * 1.08;
 
+function setExplode(model, e) {
+  const k = e * e * (3 - 2 * e);
+  for (const p of model.parts) p.obj.position.set(p.home.x + p.out[0] * k, p.home.y + p.out[1] * k, p.home.z + p.out[2] * k);
+}
+// Fit the camera to the device, assembled and taken apart.
 function frame(model) {
-  // Fit the camera to the device, assembled and taken apart.
   const measure = (e) => { setExplode(model, e); model.group.updateMatrixWorld(true); return new THREE.Box3().setFromObject(model.group); };
   const bA = measure(0), bE = measure(1);
   setExplode(model, 0);
   const sA = bA.getBoundingSphere(new THREE.Sphere()), sE = bE.getBoundingSphere(new THREE.Sphere());
-  const fit = (r) => r / Math.sin(THREE.MathUtils.degToRad(camera.fov / 2)) * 1.08;
   model.dA = fit(sA.radius); model.dE = fit(sE.radius);
   model.cA = sA.center; model.cE = sE.center;
   model.floor = bA.min.y;
   model.rad = sA.radius;
 }
-function setExplode(model, e) {
-  const k = e * e * (3 - 2 * e);
-  for (const p of model.parts) p.obj.position.set(p.home.x + p.out[0] * k, p.home.y + p.out[1] * k, p.home.z + p.out[2] * k);
-}
 
 function build(dev, look) {
   const kind = look.kind;
   const made = kind === 'laptop' ? buildLaptop(look) : kind === 'pc' ? buildPC(look) : buildPhone(look);
-  const meshes = [];
   for (const p of made.parts) {
     p.home = p.obj.position.clone();
-    p.fix = (FIXMAP[dev] || FIXMAP.phone)[p.key] || null;
+    p.op = 1;
     p.mats = [];
     p.obj.traverse((o) => {
       if (!o.isMesh) return;
       o.material = o.material.clone();
       const m = o.material;
-      p.mats.push({ m, e: m.emissive ? m.emissive.clone() : null, ei: m.emissiveIntensity || 0, c: m.color ? m.color.clone() : null });
-      o.userData.part = p;
-      meshes.push(o);
+      p.mats.push({ m, e: m.emissive ? m.emissive.clone() : null, ei: m.emissiveIntensity || 0, c: m.color ? m.color.clone() : null, o: m.opacity, dw: m.depthWrite });
+      // always blended, so a part can fade without rebuilding its shader
+      m.transparent = true;
     });
   }
   // stand phones and tablets upright, turn laptops and towers to show their best side
   if (kind === 'phone' || kind === 'tablet') made.group.rotation.y = -0.45;
   if (kind === 'laptop') made.group.rotation.y = -0.5;
   if (kind === 'pc') made.group.rotation.y = -0.7;
-  return { dev, ...made, meshes };
+  return { dev, ...made };
 }
 
 function show(dev, look) {
   const lookKey = dev + JSON.stringify(look);
-  if (cur && cur.lookKey === lookKey) return;
-  const keepExplode = cur && cur.dev === dev;
+  if (cur && cur.lookKey === lookKey) return false;
+  const same = cur && cur.dev === dev;
   if (cur) { scene.remove(cur.group); cur.group.traverse((o) => { if (o.isMesh) { o.geometry.dispose(); o.material.dispose(); } }); }
   cur = build(dev, look);
   cur.lookKey = lookKey;
   frame(cur);
   scene.add(cur.group);
-  if (!keepExplode) { explode = explodeTo = 0; syncBtn(); }
+  if (!same) explode = explodeTo = 0;
   setExplode(cur, explode);
   enter = reduce ? 1 : 0;
   const r = cur.rad;
@@ -495,95 +494,74 @@ function show(dev, look) {
   rimP.position.set(-r * 1.6, r * 1.2, -r * 1.2);
   rimA.position.set(r * 1.7, -r * 0.4, r * 1.1);
   rimP.intensity = 4 * r * r; rimA.intensity = 2.6 * r * r;
-  // reset the view to a three-quarter angle
-  const d = THREE.MathUtils.lerp(cur.dA, cur.dE, explode);
-  const up = cur.dev === 'laptop' ? 0.62 : 0.22;
-  camera.position.set(cur.cA.x + d * 0.34, cur.cA.y + d * up, cur.cA.z + d * 0.9);
-  controls.target.copy(cur.cA);
-  controls.update();
-  paint();
+  if (!same) {
+    // a three-quarter view to start
+    const up = cur.dev === 'laptop' ? 0.62 : 0.22, d = cur.dA;
+    camera.position.set(cur.cA.x + d * 0.34, cur.cA.y + d * up, cur.cA.z + d * 0.9);
+    controls.target.copy(cur.cA);
+    controls.update();
+  }
+  return true;
 }
 
-const INNER = new Set(['battery', 'board', 'ram', 'ssd', 'fan', 'cooler', 'psu', 'gpu', 'camera', 'port']);
-function paint(t = 0) {
+// Work out which parts the chosen repairs stand for, and where the camera should look.
+function setFocus() {
+  const map = FOCUS[cur.dev] || {};
+  const keys = new Set();
+  for (const f of state.sel || []) for (const k of map[f] || []) keys.add(k);
+  focus = new Set(cur.parts.filter((p) => keys.has(p.key)));
+  explodeTo = focus.size ? 1 : 0;
+  if (reduce) { explode = explodeTo; setExplode(cur, explode); }
+  if (focus.size) {
+    setExplode(cur, 1); cur.group.updateMatrixWorld(true);
+    const b = new THREE.Box3();
+    focus.forEach((p) => b.expandByObject(p.obj));
+    setExplode(cur, explode); cur.group.updateMatrixWorld(true);
+    const sp = b.getBoundingSphere(new THREE.Sphere());
+    focusC = sp.center;
+    focusD = Math.max(fit(sp.radius) * 2, cur.dA * 0.85);
+  }
+  const names = [...keys].map((k) => (D.parts[k] ? D.parts[k][L] : k));
+  if (names.length) { cap.textContent = names.join(' · '); cap.hidden = false; } else cap.hidden = true;
+}
+
+// Chosen parts glow; with a part chosen, the rest of the device fades back.
+function paint(t, dt) {
   if (!cur) return;
-  const sel = new Set(state.sel || []);
   const pulse = 0.65 + 0.35 * Math.sin(t * 0.004);
+  const k = reduce ? 1 : Math.min(1, dt * 6);
   for (const p of cur.parts) {
-    const on = p.fix && sel.has(p.fix);
-    const hv = hover === p && p.fix;
+    const on = focus.has(p);
+    p.op += ((focus.size && !on ? 0.1 : 1) - p.op) * k;
     for (const x of p.mats) {
+      x.m.opacity = x.o * p.op;
+      x.m.depthWrite = x.dw && p.op > 0.995;
       if (x.e) {
-        if (on) { x.m.emissive.copy(PINK); x.m.emissiveIntensity = 0.55 * pulse + (hv ? 0.25 : 0); }
-        else if (hv) { x.m.emissive.copy(AMBER); x.m.emissiveIntensity = 0.35; }
+        if (on) { x.m.emissive.copy(PINK); x.m.emissiveIntensity = 0.5 * pulse; }
         else { x.m.emissive.copy(x.e); x.m.emissiveIntensity = x.ei; }
       } else if (x.c) {
         x.m.color.copy(x.c);
-        if (on) x.m.color.lerp(PINK, 0.35 * pulse); else if (hv) x.m.color.lerp(AMBER, 0.25);
+        if (on) x.m.color.lerp(PINK, 0.3 * pulse);
       }
     }
   }
 }
 
-function syncBtn() {
-  if (!btn) return;
-  const open = explodeTo > 0.5;
-  btn.setAttribute('aria-pressed', open ? 'true' : 'false');
-  btn.textContent = open ? D.t.v3close : D.t.v3open;
-}
-if (btn) btn.addEventListener('click', () => { explodeTo = explodeTo > 0.5 ? 0 : 1; if (reduce) explode = explodeTo; syncBtn(); poke(); });
-
 function apply(next) {
-  const prevSel = new Set(state.sel || []);
   state = next;
   const dev = next.dev || 'phone';
   show(dev, lookFor(next.dev ? dev : null, next.brand, next.model));
-  // a newly chosen inner part opens the device so it can be seen
-  const added = (next.sel || []).filter((k) => !prevSel.has(k));
-  if (added.length && cur.parts.some((p) => p.fix && added.includes(p.fix) && INNER.has(p.key)) && explodeTo < 0.5) { explodeTo = 1; if (reduce) explode = 1; syncBtn(); }
-  paint();
+  setFocus();
+  poke();
 }
 root.addEventListener('fp:state', (e) => apply(e.detail));
 
-// ---------- pointer ----------
-const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
-function pick(ev) {
-  if (!cur) return null;
-  const r = renderer.domElement.getBoundingClientRect();
-  ndc.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1);
-  ray.setFromCamera(ndc, camera);
-  const hits = ray.intersectObjects(cur.meshes, false);
-  for (const h of hits) { const p = h.object.userData.part; if (p && p.fix && (D.devices[cur.dev] || D.devices.phone).f.includes(p.fix)) return p; }
-  return null;
-}
-const label = (p) => (D.parts[p.key] ? D.parts[p.key][L] : p.key) + (D.fix[p.fix] && D.parts[p.key] && D.fix[p.fix][L] !== D.parts[p.key][L] ? ' · ' + D.fix[p.fix][L] : '');
-function showTip(p, ev) {
-  if (!p) { tip.hidden = true; return; }
-  const r = stage.getBoundingClientRect();
-  tip.textContent = label(p);
-  tip.hidden = false;
-  tip.style.transform = `translate(${Math.round(ev.clientX - r.left + 14)}px, ${Math.round(ev.clientY - r.top - 12)}px)`;
-}
-let down = null;
+// Dragging rotates the model; it turns on its own again after a few seconds.
 const el = renderer.domElement;
-el.addEventListener('pointerdown', (ev) => { down = { x: ev.clientX, y: ev.clientY }; idleAt = performance.now(); controls.autoRotate = false; });
-el.addEventListener('pointermove', (ev) => {
-  if (ev.pointerType !== 'mouse' || down) return;
-  const p = pick(ev);
-  if (p !== hover) { hover = p; paint(); }
-  el.style.cursor = p ? 'pointer' : 'grab';
-  showTip(p, ev);
-});
-el.addEventListener('pointerleave', () => { hover = null; tip.hidden = true; paint(); });
-el.addEventListener('pointerup', (ev) => {
-  const d0 = down; down = null; idleAt = performance.now();
-  if (!d0 || Math.hypot(ev.clientX - d0.x, ev.clientY - d0.y) > 6) return;
-  const p = pick(ev);
-  if (!p) return;
-  root.dispatchEvent(new CustomEvent('fp:part', { detail: { dev: cur.dev, fix: p.fix } }));
-  if (ev.pointerType !== 'mouse') { showTip(p, ev); clearTimeout(showTip.t); showTip.t = setTimeout(() => { tip.hidden = true; }, 1400); }
-});
-el.addEventListener('pointercancel', () => { down = null; });
+el.addEventListener('pointerdown', () => { down = true; controls.autoRotate = false; });
+const release = () => { down = false; idleAt = performance.now(); };
+el.addEventListener('pointerup', release);
+el.addEventListener('pointercancel', release);
 
 // ---------- loop ----------
 let visible = true, raf = 0, last = performance.now();
@@ -592,18 +570,18 @@ function loop(t) {
   if (!visible || document.hidden) return;
   const dt = Math.min(0.05, (t - last) / 1000); last = t;
   if (cur) {
-    if (Math.abs(explodeTo - explode) > 0.001) { explode += (explodeTo - explode) * Math.min(1, dt * 5); setExplode(cur, explode); }
+    if (Math.abs(explodeTo - explode) > 0.001) { explode += (explodeTo - explode) * Math.min(1, dt * 4); setExplode(cur, explode); }
     if (enter < 1) { enter = Math.min(1, enter + dt * 3.2); const k = 1 - Math.pow(1 - enter, 3); cur.group.scale.setScalar(0.82 + 0.18 * k); }
-    // keep the framing between assembled and taken apart
-    const want = THREE.MathUtils.lerp(cur.dA, cur.dE, explode);
-    const c = new THREE.Vector3().lerpVectors(cur.cA, cur.cE, explode);
-    controls.target.lerp(c, 0.12);
+    // frame the whole device, or move in on the chosen part
+    const want = focus.size ? focusD : THREE.MathUtils.lerp(cur.dA, cur.dE, explode);
+    const c = focus.size ? focusC : new THREE.Vector3().lerpVectors(cur.cA, cur.cE, explode);
+    controls.target.lerp(c, reduce ? 1 : 0.08);
     const off = camera.position.clone().sub(controls.target);
-    off.setLength(THREE.MathUtils.lerp(off.length(), want, 0.12));
+    off.setLength(THREE.MathUtils.lerp(off.length(), want, reduce ? 1 : 0.08));
     camera.position.copy(controls.target).add(off);
-    if (!reduce) for (const [o, ax] of cur.spin) o.rotation[ax] += dt * (explodeTo > 0.5 ? 2.4 : 6);
+    if (!reduce) for (const [o, ax] of cur.spin) o.rotation[ax] += dt * 5;
     if (!reduce && !controls.autoRotate && !down && t - idleAt > 5000) controls.autoRotate = true;
-    if (state.sel && state.sel.length) paint(t);
+    paint(t, dt);
   }
   controls.update();
   renderer.render(scene, camera);
@@ -622,7 +600,7 @@ function resize() {
 new ResizeObserver(resize).observe(host);
 new IntersectionObserver((es) => { visible = es[0].isIntersecting; poke(); }).observe(stage);
 document.addEventListener('visibilitychange', poke);
-renderer.domElement.addEventListener('webglcontextlost', (e) => { e.preventDefault(); stage.hidden = true; });
+el.addEventListener('webglcontextlost', (e) => { e.preventDefault(); stage.hidden = true; });
 
 apply(state);
 resize();

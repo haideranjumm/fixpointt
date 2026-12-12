@@ -479,10 +479,8 @@
       "h1Faq": "Fragen zur Handy- & Laptop-Reparatur in Liechtenstein",
       "introH": "Reparatur bei dir zu Hause statt Warten im Laden",
       "townsH": "Handy & Laptop Reparatur in deiner Gemeinde",
-      "v3hint": "Ziehen zum Drehen. Tippe ein Teil an, um es auszuwählen.",
-      "v3open": "Zerlegen",
-      "v3close": "Zusammensetzen",
-      "v3label": "3D-Modell deines Geräts. Die Auswahl funktioniert auch mit den Knöpfen daneben.",
+      "v3hint": "Ziehen zum Drehen. Wähle ein Problem, um das Teil zu sehen.",
+      "v3label": "3D-Modell deines Geräts. Es zeigt das Teil, das zum gewählten Problem passt.",
       "intro": [
         {
           "a": "Handy Reparatur vor Ort",
@@ -765,10 +763,8 @@
       "h1Faq": "Questions about phone & laptop repair in Liechtenstein",
       "introH": "Repairs at your home instead of waiting in a shop",
       "townsH": "Phone & laptop repair in your town",
-      "v3hint": "Drag to rotate. Tap a part to select it.",
-      "v3open": "Take apart",
-      "v3close": "Put together",
-      "v3label": "3D model of your device. You can also choose with the buttons next to it.",
+      "v3hint": "Drag to rotate. Choose a problem to see the part.",
+      "v3label": "3D model of your device. It shows the part that matches the problem you choose.",
       "intro": [
         {
           "a": "Phone repair on site",

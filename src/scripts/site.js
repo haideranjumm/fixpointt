@@ -69,13 +69,6 @@
   root.querySelectorAll('[data-dev]').forEach(function (b) {
     b.addEventListener('click', function () { s = { dev: b.getAttribute('data-dev'), brand: null, model: null, sel: {} }; render(); });
   });
-  // A part tapped on the 3D model picks the device (if needed) and toggles that repair.
-  root.addEventListener('fp:part', function (e) {
-    var x = e.detail || {};
-    if (x.dev && DEV[x.dev] && s.dev !== x.dev) s = { dev: x.dev, brand: null, model: null, sel: {} };
-    if (x.fix && s.dev && DEV[s.dev].f.indexOf(x.fix) > -1) s.sel[x.fix] = !s.sel[x.fix];
-    render();
-  });
   render();
 
   // Load the 3D model only when the picker comes near the screen, and only where WebGL works.
