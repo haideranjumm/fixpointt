@@ -1,13 +1,8 @@
 # FixPoint website (fixpoint.li)
 
-## Editing the site
-Open **https://fixpoint.li/admin**, enter the admin password, edit prices, areas, phone, devices/models or any text, and press Save.
-Saving commits `content.json` to GitHub; Vercel rebuilds and the live site updates in about a minute.
 
-Texts worth knowing in the admin's "All texts" tab:
-- `h1a` / `h1b`: the big headline. The **last word of `h1a`** is the one shown in rose with the underline (keep it a verb, e.g. "reparieren").
-- `tHome`, `dHome`, `tSvc`, `dSvc`, `tPrice`, `dPrice`, `tArea`, `dArea`, `tFaq`, `dFaq`: the Google title and description of each page. `dPrice` names prices, so update it when you change prices.
-- The first two price rows also show in the hero (currently "Diagnose" and "Hausbesuch").
+
+
 
 ## Pages
 German at `/`, `/leistungen`, `/preise`, `/einsatzgebiet`, `/fragen`; English at `/en`, `/en/services`, `/en/prices`, `/en/service-area`, `/en/faq`.
