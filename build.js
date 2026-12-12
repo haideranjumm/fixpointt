@@ -115,7 +115,7 @@ function nav(lang, key) {
   const other = lang === 'de' ? 'en' : 'de';
   const links = [['svc', t.nav1], ['price', t.nav3], ['area', t.nav4], ['faq', t.nav5]];
   const list = links.map(([k, label]) => `<li><a href="${PAGES[k][lang]}"${k === key ? ' aria-current="page"' : ''}>${esc(label)}</a></li>`).join('');
-  const langLink = `<a class="nav__lang" href="${PAGES[key][other]}" hreflang="${other}" lang="${other}" aria-label="${other === 'en' ? 'English' : 'Deutsch'}">${other.toUpperCase()}</a>`;
+  const langLink = `<a class="nav__lang" href="${PAGES[key][other]}" hreflang="${other}" lang="${other}" title="${other === 'en' ? 'English' : 'Deutsch'}">${other.toUpperCase()}</a>`;
   return `<a class="skip" href="#main">${esc(t.skip)}</a>
 <header class="nav">
 <div class="container nav__bar">

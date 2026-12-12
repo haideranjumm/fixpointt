@@ -263,13 +263,13 @@
       "fContact": "Kontakt",
       "fLegal": "Rechtliches",
       "photos": "Fotos",
-      "tHome": "Handy, Laptop & PC Reparatur mit Hausbesuch in Liechtenstein | FixPoint",
+      "tHome": "Handy & Laptop Reparatur Liechtenstein | Hausbesuch | FixPoint",
       "dHome": "Handy-, Laptop- und PC-Reparatur bei dir zu Hause in Liechtenstein, Sargans und Buchs SG. Hausbesuch in Liechtenstein kostenlos, Preis vorab.",
       "tSvc": "Leistungen: Display, Akku, Viren, Backup & mehr | FixPoint",
       "dSvc": "Display- und Akkutausch, langsame Laptops, Virenentfernung, Datenübertragung und Überhitzung. iPhone, Samsung, MacBook, Lenovo, HP und mehr.",
       "tPrice": "Preise für Handy- und Laptop-Reparatur | FixPoint Liechtenstein",
-      "dPrice": "Transparente Richtpreise: Diagnose CHF 49, Hausbesuch in Liechtenstein kostenlos, Handy-Display ab CHF 199, Akku ab CHF 99.",
-      "tArea": "Reparatur-Hausbesuch in Vaduz, Schaan, Eschen & ganz Liechtenstein | FixPoint",
+      "dPrice": "Transparente Richtpreise: Diagnose CHF 29, Hausbesuch in Liechtenstein kostenlos, Handy-Display ab CHF 199, Akku ab CHF 99.",
+      "tArea": "Reparatur-Hausbesuch in ganz Liechtenstein | FixPoint",
       "dArea": "Wir reparieren Handys, Laptops und PCs bei dir zu Hause in ganz Liechtenstein sowie in Sargans und Buchs SG. Fernhilfe überall.",
       "tFaq": "Häufige Fragen zur Handy- und Laptop-Reparatur | FixPoint",
       "dFaq": "Datensicherheit, Garantie, Kosten bei nicht reparierbaren Geräten und Termine: Antworten zur Reparatur mit Hausbesuch.",
@@ -356,7 +356,7 @@
       "rows": [
         {
           "a": "Diagnose (wird bei Reparatur angerechnet)",
-          "b": "CHF 49"
+          "b": "CHF 29"
         },
         {
           "a": "Hausbesuch / Anfahrt (Liechtenstein)",
@@ -462,13 +462,13 @@
       "fContact": "Contact",
       "fLegal": "Legal",
       "photos": "Photos",
-      "tHome": "Phone, Laptop & PC Repair with Home Visits in Liechtenstein | FixPoint",
+      "tHome": "Phone & Laptop Repair at Home in Liechtenstein | FixPoint",
       "dHome": "Phone, laptop and PC repair at your home in Liechtenstein, Sargans and Buchs SG. Free home visits in Liechtenstein, price up front.",
-      "tSvc": "Services: Screen, Battery, Virus Removal, Backup & More | FixPoint",
+      "tSvc": "Screen, Battery, Virus & Backup Services | FixPoint",
       "dSvc": "Screen and battery replacement, slow laptops, virus removal, data transfer and overheating. iPhone, Samsung, MacBook, Lenovo, HP and more.",
       "tPrice": "Phone and Laptop Repair Prices | FixPoint Liechtenstein",
-      "dPrice": "Transparent prices: diagnosis CHF 49, free home visits in Liechtenstein, phone screens from CHF 199, batteries from CHF 99.",
-      "tArea": "Home Repair Visits in Vaduz, Schaan, Eschen & All of Liechtenstein | FixPoint",
+      "dPrice": "Transparent prices: diagnosis CHF 29, free home visits in Liechtenstein, phone screens from CHF 199, batteries from CHF 99.",
+      "tArea": "Home Repair Visits Across Liechtenstein | FixPoint",
       "dArea": "We repair phones, laptops and PCs at your home across Liechtenstein and in Sargans and Buchs SG. Remote help anywhere.",
       "tFaq": "Phone and Laptop Repair FAQ | FixPoint",
       "dFaq": "Data safety, warranty, costs when a device cannot be repaired, and appointments: answers about repairs with home visits.",
@@ -555,7 +555,7 @@
       "rows": [
         {
           "a": "Diagnosis (credited if you repair)",
-          "b": "CHF 49"
+          "b": "CHF 29"
         },
         {
           "a": "Home visit / travel (Liechtenstein)",

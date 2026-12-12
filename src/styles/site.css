@@ -296,7 +296,7 @@ a:not([class]):hover, .more:hover { text-decoration-color: var(--color-accent); 
     .td__steps li { animation: td-step linear both; animation-timeline: view(); animation-range: entry 15% cover 45%; }
     main h2:not(.h-item), .idx li, .rate tr, .bens__grid li, .devs__col, .qa > div, .steps__row li, .places span, .where__list li, .picker__tool, .close__act { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
     @keyframes rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
-    @keyframes td-step { from { opacity: 0.25; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+    @keyframes td-step { from { opacity: 0.85; transform: translateY(24px); } to { opacity: 1; transform: none; } }
   }
 }
 
