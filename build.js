@@ -141,7 +141,7 @@ function footer(lang) {
 <p>${esc(t.hours)}</p>
 </div>
 <div><h2 class="foot__h">${esc(t.fPages)}</h2><ul>${pages.map(([k, l]) => `<li><a href="${PAGES[k][lang]}">${esc(l)}</a></li>`).join('')}<li><a href="${pickUrl(lang)}">${esc(t.nav2)}</a></li></ul></div>
-<div><h2 class="foot__h">${esc(t.fContact)}</h2><ul><li><a href="${TEL}">${esc(DATA.phone)}</a></li><li><a href="${WA}">WhatsApp</a></li><li>Eschen, Liechtenstein</li></ul></div>
+<div><h2 class="foot__h">${esc(t.fContact)}</h2><ul><li><a href="${TEL}">${esc(DATA.phone)}</a></li><li><a href="${WA}">WhatsApp</a></li><li><a href="mailto:info@fixpoint.li">info@fixpoint.li</a></li><li>Eschen, Liechtenstein</li></ul></div>
 <div><h2 class="foot__h">${esc(t.fLegal)}</h2><ul><li><a href="/impressum">${esc(t.imp)}</a></li><li><a href="/datenschutz">${esc(t.dp)}</a></li></ul></div>
 </div>
 <div class="container foot__base">
@@ -236,7 +236,7 @@ const business = (lang) => {
   const offers = t.rows.map((x) => { const m = String(x.b).match(/CHF\s*(\d+(?:[.,]\d+)?)/i); return m ? { '@type': 'Offer', name: x.a, priceCurrency: 'CHF', price: m[1].replace(',', '.') } : null; }).filter(Boolean);
   return {
     '@context': 'https://schema.org', '@type': 'LocalBusiness', '@id': SITE + '/#business', name: 'FixPoint', url: SITE + '/',
-    description: t.dHome, telephone: '+' + num, image: SITE + OG.src, logo: SITE + '/favicon.svg',
+    description: t.dHome, telephone: '+' + num, email: 'info@fixpoint.li', image: SITE + OG.src, logo: SITE + '/favicon.svg',
     address: { '@type': 'PostalAddress', addressLocality: 'Eschen', addressCountry: 'LI' },
     areaServed: DATA.places.map((n) => ({ '@type': 'Place', name: placeName(n) + (isCH(n) ? ', Schweiz' : ', Liechtenstein') })),
     knowsLanguage: ['de', 'en'],
