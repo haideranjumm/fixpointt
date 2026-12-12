@@ -109,7 +109,7 @@ function head({ lang, key, title, desc, ld = [] }) {
 <meta property="og:image:height" content="${PHOTOS.hero.h}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/geist-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/geist-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 ${ld.map((o) => `<script type="application/ld+json">${json(o)}</script>`).join('\n')}`;
@@ -120,11 +120,11 @@ function nav(lang, key) {
   const other = lang === 'de' ? 'en' : 'de';
   const links = [['svc', t.nav1], ['price', t.nav3], ['area', t.nav4], ['faq', t.nav5]];
   const list = links.map(([k, label]) => `<li><a href="${PAGES[k][lang]}"${k === key ? ' aria-current="page"' : ''}>${esc(label)}</a></li>`).join('');
-  const langLink = `<a class="nav__lang" href="${PAGES[key][other]}" hreflang="${other}" lang="${other}" aria-label="${other === 'en' ? 'English' : 'Deutsch'}">${other}</a>`;
+  const langLink = `<a class="nav__lang" href="${PAGES[key][other]}" hreflang="${other}" lang="${other}" aria-label="${other === 'en' ? 'English' : 'Deutsch'}">${other.toUpperCase()}</a>`;
   return `<a class="skip" href="#main">${esc(t.skip)}</a>
 <header class="nav">
 <div class="container nav__bar">
-<a class="wordmark" href="${homeUrl(lang)}" aria-label="FixPoint, ${esc(t.home)}">fixpoint<span aria-hidden="true">.</span></a>
+<a class="wordmark" href="${homeUrl(lang)}" aria-label="FixPoint, ${esc(t.home)}">FixPoint<span aria-hidden="true">.</span></a>
 <nav class="nav__main" aria-label="${esc(t.fPages)}"><ul class="nav__links">${list}</ul></nav>
 ${langLink}
 <a class="btn btn--secondary btn--nav" href="${pickUrl(lang)}">${esc(t.cta)}</a>
@@ -142,7 +142,7 @@ function footer(lang, credits) {
   return `<footer class="foot">
 <div class="container foot__grid">
 <div class="foot__brand">
-<a class="wordmark wordmark--l" href="${homeUrl(lang)}" aria-label="FixPoint, ${esc(t.home)}">fixpoint<span aria-hidden="true">.</span></a>
+<a class="wordmark wordmark--l" href="${homeUrl(lang)}" aria-label="FixPoint, ${esc(t.home)}">FixPoint<span aria-hidden="true">.</span></a>
 <p>${esc(t.hours)}</p>
 </div>
 <div><h2 class="foot__h">${esc(t.fPages)}</h2><ul>${pages.map(([k, l]) => `<li><a href="${PAGES[k][lang]}">${esc(l)}</a></li>`).join('')}<li><a href="${pickUrl(lang)}">${esc(t.nav2)}</a></li></ul></div>
@@ -443,7 +443,7 @@ const legal = (html) => html.replace(/<style>[\s\S]*?<\/style>/, '<link rel="ico
 
 // ---------- write ----------
 const FONTS = [
-  ['instrument-serif', 'instrument-serif-latin-400-normal.woff2'],
+  ['geist', 'geist-latin-600-normal.woff2'],
   ['geist', 'geist-latin-400-normal.woff2'],
   ['geist', 'geist-latin-500-normal.woff2'],
   ['geist-mono', 'geist-mono-latin-400-normal.woff2'],
