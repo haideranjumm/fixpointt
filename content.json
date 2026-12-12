@@ -174,7 +174,7 @@
       ],
       "b": {
         "MacBook": [
-          "MacBook Air (M1–M4)",
+          "MacBook Air (M1-M4)",
           "MacBook Pro 13\"",
           "MacBook Pro 14\"",
           "MacBook Pro 16\"",
@@ -238,29 +238,41 @@
       "nav1": "Leistungen",
       "nav2": "Gerät wählen",
       "nav3": "Preise",
+      "nav4": "Einsatzgebiet",
+      "nav5": "Fragen",
       "cta": "Termin anfragen",
-      "eyebrow": "Handy · Laptop · PC · Liechtenstein & Umgebung",
-      "h1a": "Wir reparieren dein Gerät –",
-      "h1b": "direkt bei dir zu Hause.",
+      "h1a": "Wir reparieren",
+      "h1b": "bei dir zu Hause.",
+      "heroLine": "Handy, Laptop und PC. Wir kommen zu dir, der Preis steht vorab.",
       "sub": "Kein Weg in die Stadt, keine Wartezeit im Laden. Wir kommen zu dir, holen dein Gerät ab oder helfen per Fernwartung. Klare Preise vorab.",
-      "heroA": "Gerät wählen & anfragen",
+      "heroA": "Reparatur anfragen",
       "heroB": "Jetzt anrufen",
-      "tkStatus": "Techniker unterwegs",
-      "tkEx": "Beispiel",
-      "ticket": [
-        {
-          "a": "Gerät",
-          "b": "iPhone 15 Serie"
-        },
-        {
-          "a": "Problem",
-          "b": "Display"
-        },
-        {
-          "a": "Termin",
-          "b": "Morgen, 17:30 · bei dir"
-        }
-      ],
+      "tdP": "Scroll weiter: so sieht eine Display-Reparatur von innen aus.",
+      "benH": "Hausbesuch, Abholung oder Fernhilfe",
+      "devH": "Marken und Modelle, die wir kennen",
+      "devP": "Dein Modell fehlt? Frag trotzdem, wir reparieren auch andere Geräte.",
+      "moreSvc": "Alle Leistungen",
+      "morePrice": "Alle Preise",
+      "moreArea": "Alle Orte",
+      "areaLI": "Liechtenstein",
+      "areaCH": "Schweiz",
+      "home": "Start",
+      "menu": "Menü",
+      "skip": "Zum Inhalt",
+      "fPages": "Seiten",
+      "fContact": "Kontakt",
+      "fLegal": "Rechtliches",
+      "photos": "Fotos",
+      "tHome": "Handy, Laptop & PC Reparatur mit Hausbesuch in Liechtenstein | FixPoint",
+      "dHome": "Handy-, Laptop- und PC-Reparatur bei dir zu Hause in Liechtenstein, Sargans und Buchs SG. Hausbesuch in Liechtenstein kostenlos, Preis vorab.",
+      "tSvc": "Leistungen: Display, Akku, Viren, Backup & mehr | FixPoint",
+      "dSvc": "Display- und Akkutausch, langsame Laptops, Virenentfernung, Datenübertragung und Überhitzung. iPhone, Samsung, MacBook, Lenovo, HP und mehr.",
+      "tPrice": "Preise für Handy- und Laptop-Reparatur | FixPoint Liechtenstein",
+      "dPrice": "Transparente Richtpreise: Diagnose CHF 49, Hausbesuch in Liechtenstein kostenlos, Handy-Display ab CHF 199, Akku ab CHF 99.",
+      "tArea": "Reparatur-Hausbesuch in Vaduz, Schaan, Eschen & ganz Liechtenstein | FixPoint",
+      "dArea": "Wir reparieren Handys, Laptops und PCs bei dir zu Hause in ganz Liechtenstein sowie in Sargans und Buchs SG. Fernhilfe überall.",
+      "tFaq": "Häufige Fragen zur Handy- und Laptop-Reparatur | FixPoint",
+      "dFaq": "Datensicherheit, Garantie, Kosten bei nicht reparierbaren Geräten und Termine: Antworten zur Reparatur mit Hausbesuch.",
       "bens": [
         {
           "a": "Hausbesuch",
@@ -344,7 +356,7 @@
       "rows": [
         {
           "a": "Diagnose (wird bei Reparatur angerechnet)",
-          "b": "CHF 29"
+          "b": "CHF 49"
         },
         {
           "a": "Hausbesuch / Anfahrt (Liechtenstein)",
@@ -352,39 +364,39 @@
         },
         {
           "a": "Anfahrt Sargans / Buchs SG",
-          "b": "CHF 20"
+          "b": "CHF 25"
         },
         {
           "a": "Handy-Display Austausch (inkl. Teil)",
-          "b": "ab CHF 149"
+          "b": "ab CHF 199"
         },
         {
           "a": "Handy-Akku Austausch (inkl. Teil)",
-          "b": "ab CHF 69"
+          "b": "ab CHF 99"
         },
         {
           "a": "Virenentfernung & Systembereinigung",
-          "b": "ab CHF 79"
+          "b": "ab CHF 119"
         },
         {
           "a": "Windows-Neuinstallation",
-          "b": "ab CHF 69"
+          "b": "ab CHF 99"
         },
         {
           "a": "Datenübertragung / Backup",
-          "b": "ab CHF 49"
+          "b": "ab CHF 79"
         },
         {
           "a": "SSD- / RAM-Upgrade (Arbeit)",
-          "b": "ab CHF 59"
+          "b": "ab CHF 89"
         },
         {
           "a": "Fernhilfe online (30 Min.)",
-          "b": "CHF 49"
+          "b": "CHF 89"
         },
         {
           "a": "Express-Zuschlag",
-          "b": "ab CHF 29"
+          "b": "ab CHF 49"
         }
       ],
       "priceNote": "Richtpreise, abhängig von Modell und Teil (neuere iPhones und Premium-Displays kosten mehr). Der Preis wird vor der Reparatur verbindlich genannt.",
@@ -419,50 +431,47 @@
       "lB": "Marke",
       "lM": "Modell",
       "lF": "Problem",
-      "hi": "Hallo, ich möchte eine Reparatur anfragen.",
-      "whereH": "Wo sollen wir hinkommen?",
-      "whereLi": "Liechtenstein (kostenlos)",
-      "whereFar": "Sargans / Buchs SG",
-      "express": "Express (schnellster Termin)",
-      "estH": "Richtpreis",
-      "from": "ab",
-      "lW": "Ort",
-      "hubBase": "Unsere Basis",
-      "heroAlt": "Illustration: Ein Handy mit gesprungenem Display wird repariert",
-      "metaTitle": "Handy & PC Reparatur Liechtenstein – Hausbesuch | FixPoint",
-      "metaDesc": "Handy-, Laptop- und PC-Reparatur mit Hausbesuch in Liechtenstein, Sargans und Buchs SG. Hausbesuch in FL kostenlos, Preis vorab. Jetzt per WhatsApp anfragen.",
-      "ogTitle": "FixPoint – Reparatur direkt bei dir zu Hause",
-      "seoH": "Handy- & Computer-Reparatur in Liechtenstein",
-      "seoP": "FixPoint repariert Handys, Tablets, Laptops und Computer direkt bei dir zu Hause: in Eschen, Vaduz, Schaan, Balzers, Mauren und im ganzen Fürstentum Liechtenstein sowie in Sargans und Buchs SG. Ob gesprungenes Display, schwacher Akku, Wasserschaden, Virenbefall oder langsamer PC: Du erhältst Termin und Preis vorab, und wir erklären dir alles verständlich. Auf Wunsch holen wir dein Gerät ab oder helfen per Fernwartung.",
-      "indep": "FixPoint ist ein unabhängiger Reparaturdienst und nicht mit Apple, Samsung, Google, Huawei, Xiaomi oder anderen Herstellern verbunden. Alle genannten Marken gehören ihren jeweiligen Inhabern. Preise sind Richtpreise und werden vor der Reparatur verbindlich bestätigt."
+      "hi": "Hallo, ich möchte eine Reparatur anfragen."
     },
     "en": {
       "nav1": "Services",
       "nav2": "Pick device",
       "nav3": "Prices",
+      "nav4": "Service area",
+      "nav5": "Questions",
       "cta": "Book a visit",
-      "eyebrow": "Phone · Laptop · PC · Liechtenstein & surroundings",
-      "h1a": "We repair your device –",
-      "h1b": "right at your home.",
+      "h1a": "We repair",
+      "h1b": "it at your place.",
+      "heroLine": "Phone, laptop and PC. We come to you, with the price up front.",
       "sub": "No trip into town, no waiting in a shop. We come to you, pick up your device or help remotely. Clear prices up front.",
-      "heroA": "Choose device & request",
+      "heroA": "Request a repair",
       "heroB": "Call now",
-      "tkStatus": "Technician on the way",
-      "tkEx": "Example",
-      "ticket": [
-        {
-          "a": "Device",
-          "b": "iPhone 15 series"
-        },
-        {
-          "a": "Problem",
-          "b": "Screen"
-        },
-        {
-          "a": "Appointment",
-          "b": "Tomorrow, 5:30 pm · at yours"
-        }
-      ],
+      "tdP": "Keep scrolling: this is what a screen repair looks like inside.",
+      "benH": "Home visit, pickup or remote help",
+      "devH": "Brands and models we know",
+      "devP": "Your model is missing? Ask anyway, we repair other devices too.",
+      "moreSvc": "All services",
+      "morePrice": "All prices",
+      "moreArea": "All places",
+      "areaLI": "Liechtenstein",
+      "areaCH": "Switzerland",
+      "home": "Home",
+      "menu": "Menu",
+      "skip": "Skip to content",
+      "fPages": "Pages",
+      "fContact": "Contact",
+      "fLegal": "Legal",
+      "photos": "Photos",
+      "tHome": "Phone, Laptop & PC Repair with Home Visits in Liechtenstein | FixPoint",
+      "dHome": "Phone, laptop and PC repair at your home in Liechtenstein, Sargans and Buchs SG. Free home visits in Liechtenstein, price up front.",
+      "tSvc": "Services: Screen, Battery, Virus Removal, Backup & More | FixPoint",
+      "dSvc": "Screen and battery replacement, slow laptops, virus removal, data transfer and overheating. iPhone, Samsung, MacBook, Lenovo, HP and more.",
+      "tPrice": "Phone and Laptop Repair Prices | FixPoint Liechtenstein",
+      "dPrice": "Transparent prices: diagnosis CHF 49, free home visits in Liechtenstein, phone screens from CHF 199, batteries from CHF 99.",
+      "tArea": "Home Repair Visits in Vaduz, Schaan, Eschen & All of Liechtenstein | FixPoint",
+      "dArea": "We repair phones, laptops and PCs at your home across Liechtenstein and in Sargans and Buchs SG. Remote help anywhere.",
+      "tFaq": "Phone and Laptop Repair FAQ | FixPoint",
+      "dFaq": "Data safety, warranty, costs when a device cannot be repaired, and appointments: answers about repairs with home visits.",
       "bens": [
         {
           "a": "Home visits",
@@ -546,7 +555,7 @@
       "rows": [
         {
           "a": "Diagnosis (credited if you repair)",
-          "b": "CHF 29"
+          "b": "CHF 49"
         },
         {
           "a": "Home visit / travel (Liechtenstein)",
@@ -554,39 +563,39 @@
         },
         {
           "a": "Travel to Sargans / Buchs SG",
-          "b": "CHF 20"
+          "b": "CHF 25"
         },
         {
           "a": "Phone screen replacement (incl. part)",
-          "b": "from CHF 149"
+          "b": "from CHF 199"
         },
         {
           "a": "Phone battery replacement (incl. part)",
-          "b": "from CHF 69"
+          "b": "from CHF 99"
         },
         {
           "a": "Virus removal & system clean-up",
-          "b": "from CHF 79"
+          "b": "from CHF 119"
         },
         {
           "a": "Windows reinstall",
-          "b": "from CHF 69"
+          "b": "from CHF 99"
         },
         {
           "a": "Data transfer / backup",
-          "b": "from CHF 49"
+          "b": "from CHF 79"
         },
         {
           "a": "SSD / RAM upgrade (labour)",
-          "b": "from CHF 59"
+          "b": "from CHF 89"
         },
         {
           "a": "Remote help online (30 min)",
-          "b": "CHF 49"
+          "b": "CHF 89"
         },
         {
           "a": "Express surcharge",
-          "b": "from CHF 29"
+          "b": "from CHF 49"
         }
       ],
       "priceNote": "Indicative prices that depend on model and part (newer iPhones and premium screens cost more). A binding price is quoted before any repair.",
@@ -621,71 +630,7 @@
       "lB": "Brand",
       "lM": "Model",
       "lF": "Problem",
-      "hi": "Hello, I would like to request a repair.",
-      "whereH": "Where should we come?",
-      "whereLi": "Liechtenstein (free)",
-      "whereFar": "Sargans / Buchs SG",
-      "express": "Express (fastest slot)",
-      "estH": "Estimate",
-      "from": "from",
-      "lW": "Location",
-      "hubBase": "Our base",
-      "heroAlt": "Illustration: a phone with a cracked screen being repaired",
-      "metaTitle": "Phone & PC Repair Liechtenstein – Home Visits | FixPoint",
-      "metaDesc": "Phone, laptop and PC repair with home visits in Liechtenstein, Sargans and Buchs SG. Free home visits in FL, price up front. Message us on WhatsApp.",
-      "ogTitle": "FixPoint – repairs right at your home",
-      "seoH": "Phone & computer repair in Liechtenstein",
-      "seoP": "FixPoint repairs phones, tablets, laptops and computers right at your home: in Eschen, Vaduz, Schaan, Balzers, Mauren and across the Principality of Liechtenstein, as well as in Sargans and Buchs SG. Cracked screen, weak battery, water damage, viruses or a slow PC: you get a date and a price up front, and we explain everything clearly. On request we collect your device or help remotely.",
-      "indep": "FixPoint is an independent repair service and is not affiliated with Apple, Samsung, Google, Huawei, Xiaomi or any other manufacturer. All brands mentioned belong to their respective owners. Prices are indicative and confirmed before any repair."
+      "hi": "Hello, I would like to request a repair."
     }
-  },
-  "est": {
-    "phone": {
-      "screen": 149,
-      "battery": 69,
-      "port": 69,
-      "cam": 79,
-      "water": 89,
-      "sw": 49,
-      "data": 49,
-      "other": 29
-    },
-    "tablet": {
-      "screen": 139,
-      "battery": 89,
-      "port": 79,
-      "water": 99,
-      "sw": 49,
-      "data": 49,
-      "other": 29
-    },
-    "laptop": {
-      "screen": 199,
-      "battery": 99,
-      "key": 99,
-      "heat": 79,
-      "slow": 69,
-      "sw": 79,
-      "data": 49,
-      "boot": 69,
-      "other": 29
-    },
-    "pc": {
-      "slow": 69,
-      "sw": 79,
-      "heat": 69,
-      "data": 49,
-      "boot": 69,
-      "other": 29
-    },
-    "extra": {
-      "far": 20,
-      "express": 29
-    }
-  },
-  "seo": {
-    "site": "https://fixpoint.li",
-    "gsc": ""
-  },
-  "email": "info@fixpoint.li"
+  }
 }
