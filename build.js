@@ -199,7 +199,14 @@ const closeBand = (lang) => {
 </section>`;
 };
 
-const priceRows = (rows) => rows.map((x) => `<tr><th scope="row">${esc(x.a)}</th><td class="num">${esc(x.b)}</td></tr>`).join('');
+// A row without a price gets a quote button that opens WhatsApp with the repair filled in.
+const priceRows = (rows, lang) => rows.map((x) => {
+  const t = DATA.T[lang];
+  const cell = String(x.b || '').trim()
+    ? `<td class="num">${esc(x.b)}</td>`
+    : `<td class="rate__quote"><a class="quote" href="${WA}?text=${encodeURIComponent(t.quoteMsg + x.a)}" aria-label="${esc(t.quote + ': ' + x.a)}">${icon('chat', 16)}<span>${esc(t.quote)}</span></a></td>`;
+  return `<tr><th scope="row">${esc(x.a)}</th>${cell}</tr>`;
+}).join('');
 
 const picker = (lang) => {
   const t = DATA.T[lang], l = L(lang);
@@ -309,7 +316,7 @@ ${picker(lang)}
 <section class="section section--l rates" id="preise" aria-labelledby="price-h">
 <div class="container rates__grid">
 <div class="rates__head"><h2 id="price-h">${esc(t.priceH)}</h2><p class="lead">${esc(t.priceP)}</p><a class="more" href="${PAGES.price[lang]}">${esc(t.morePrice)}</a></div>
-<table class="rate"><tbody>${priceRows(t.rows.slice(0, 6))}</tbody></table>
+<table class="rate"><tbody>${priceRows(t.rows.slice(0, 6), lang)}</tbody></table>
 </div>
 </section>
 
@@ -364,7 +371,7 @@ function prices(lang) {
 <div class="container">
 <table class="rate rate--full">
 <caption class="visually-hidden">${esc(t.priceH)}</caption>
-<tbody>${priceRows(t.rows)}</tbody>
+<tbody>${priceRows(t.rows, lang)}</tbody>
 </table>
 <p class="rate__note">${esc(t.priceNote)}</p>
 </div>
@@ -406,7 +413,7 @@ ${ch.length ? `<div><h2 class="h-item">${esc(t.areaCH)}</h2><ul class="where__li
 ${travel.length ? `<section class="section band" aria-labelledby="travel-h">
 <div class="container rates__grid">
 <div class="rates__head"><h2 id="travel-h">${esc(t.nav3)}</h2><a class="more" href="${PAGES.price[lang]}">${esc(t.morePrice)}</a></div>
-<table class="rate"><tbody>${priceRows(travel)}</tbody></table>
+<table class="rate"><tbody>${priceRows(travel, lang)}</tbody></table>
 </div>
 </section>` : ''}
 

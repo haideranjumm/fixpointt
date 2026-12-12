@@ -53,7 +53,7 @@ const rename = (o, a, b) => { const ent = Object.entries(o); Object.keys(o).forE
 const clone = (x) => JSON.parse(JSON.stringify(x));
 
 function prices() {
-  const de = data.T.de.rows, en = data.T.en.rows, box = el('div', {}, el('p', { class: 'hint' }, 'Each row is one line in the price table. Type the prices exactly as customers should see them, e.g. "ab CHF 99" and "from CHF 99".'));
+  const de = data.T.de.rows, en = data.T.en.rows, box = el('div', {}, el('p', { class: 'hint' }, 'Each row is one line in the price table. Type the prices exactly as customers should see them, e.g. "CHF 29" and "CHF 29". Leave the price empty to show a "Get a quote" button that opens WhatsApp for that repair.'));
   de.forEach((r, i) => {
     const e = en[i] || (en[i] = { a: '', b: '' });
     box.append(el('div', { class: 'card' }, el('div', { class: 'grid' }, field('Service (German)', text(r, 'a')), field('Price (German)', text(r, 'b')), field('Service (English)', text(e, 'a')), field('Price (English)', text(e, 'b'))), el('button', { class: 'sm', onclick: () => { de.splice(i, 1); en.splice(i, 1); dirty(); render(); } }, 'Remove row')));

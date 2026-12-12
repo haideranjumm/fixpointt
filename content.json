@@ -268,7 +268,7 @@
       "tSvc": "Handy, iPhone & Laptop Reparatur: Leistungen | FixPoint",
       "dSvc": "iPhone- und Samsung-Display, Akku, Ladebuchse, Wasserschaden, Laptop- und PC-Reparatur, Viren und Datenrettung. Mit Hausbesuch in Liechtenstein.",
       "tPrice": "Preise für Handy- und Laptop-Reparatur | FixPoint Liechtenstein",
-      "dPrice": "Transparente Richtpreise: Diagnose CHF 29, Hausbesuch in Liechtenstein kostenlos, Handy-Display ab CHF 199, Akku ab CHF 99.",
+      "dPrice": "Klare Preise: Diagnose CHF 29, Hausbesuch in Liechtenstein kostenlos, Anfahrt Sargans und Buchs CHF 25. Für jede Reparatur ein verbindliches Angebot vorab.",
       "tArea": "Hausbesuch in Liechtenstein, Sargans & Buchs | FixPoint",
       "dArea": "Handy-, Laptop- und PC-Reparatur bei dir zu Hause in allen elf Gemeinden Liechtensteins sowie in Sargans und Buchs SG. Hausbesuch in Liechtenstein kostenlos.",
       "tFaq": "Fragen zur Handy- & Laptop-Reparatur | FixPoint",
@@ -388,27 +388,27 @@
         },
         {
           "a": "Handy-Display Austausch (inkl. Teil)",
-          "b": "ab CHF 199"
+          "b": ""
         },
         {
           "a": "Handy-Akku Austausch (inkl. Teil)",
-          "b": "ab CHF 99"
+          "b": ""
         },
         {
           "a": "Virenentfernung & Systembereinigung",
-          "b": "ab CHF 119"
+          "b": ""
         },
         {
           "a": "Windows-Neuinstallation",
-          "b": "ab CHF 99"
+          "b": ""
         },
         {
           "a": "Datenübertragung / Backup",
-          "b": "ab CHF 79"
+          "b": ""
         },
         {
           "a": "SSD- / RAM-Upgrade (Arbeit)",
-          "b": "ab CHF 89"
+          "b": ""
         },
         {
           "a": "Fernhilfe online (30 Min.)",
@@ -419,7 +419,7 @@
           "b": "ab CHF 49"
         }
       ],
-      "priceNote": "Richtpreise, abhängig von Modell und Teil (neuere iPhones und Premium-Displays kosten mehr). Der Preis wird vor der Reparatur verbindlich genannt.",
+      "priceNote": "Reparaturpreise hängen von Modell und Ersatzteil ab. Schick uns Gerät und Problem, dann bekommst du ein verbindliches Angebot, bevor wir anfangen.",
       "areaH": "Wo wir unterwegs sind",
       "areaP": "Wir kommen in alle elf Gemeinden Liechtensteins sowie nach Sargans und Buchs SG. Der Hausbesuch in Liechtenstein ist kostenlos.",
       "faqH": "Häufige Fragen",
@@ -442,7 +442,7 @@
         },
         {
           "a": "Was kostet eine iPhone-Display-Reparatur?",
-          "b": "Der Display-Tausch beginnt bei CHF 199 inklusive Teil. Neuere iPhones und Pro-Modelle kosten mehr. Schick uns dein Modell per WhatsApp, dann bekommst du den genauen Preis vorab."
+          "b": "Das hängt vom Modell und vom Display ab, neuere iPhones und Pro-Modelle kosten mehr. Schick uns dein Modell per WhatsApp, dann bekommst du ein verbindliches Angebot vorab."
         },
         {
           "a": "Wie lange dauert ein Akku- oder Display-Tausch?",
@@ -516,7 +516,9 @@
           "a": "Buchs SG",
           "b": "Auch in Buchs SG reparieren wir Handys, Laptops und PCs bei dir zu Hause oder im Büro. Gerade bei Geschäfts-Laptops sparst du so Weg und Ausfallzeit."
         }
-      ]
+      ],
+      "quote": "Angebot anfragen",
+      "quoteMsg": "Hallo, ich möchte ein Angebot für: "
     },
     "en": {
       "nav1": "Services",
@@ -552,7 +554,7 @@
       "tSvc": "Phone, iPhone & Laptop Repair Services | FixPoint",
       "dSvc": "iPhone and Samsung screens, batteries, charging ports, water damage, laptop and PC repair, viruses and data recovery. Home visits in Liechtenstein.",
       "tPrice": "Phone and Laptop Repair Prices | FixPoint Liechtenstein",
-      "dPrice": "Transparent prices: diagnosis CHF 29, free home visits in Liechtenstein, phone screens from CHF 199, batteries from CHF 99.",
+      "dPrice": "Clear prices: diagnosis CHF 29, free home visits in Liechtenstein, travel to Sargans and Buchs CHF 25. A firm quote up front for every repair.",
       "tArea": "Home Repairs in Liechtenstein, Sargans & Buchs | FixPoint",
       "dArea": "Phone, laptop and PC repair at your home in all eleven municipalities of Liechtenstein and in Sargans and Buchs SG. Free home visits in Liechtenstein.",
       "tFaq": "Phone & Laptop Repair Questions | FixPoint",
@@ -672,27 +674,27 @@
         },
         {
           "a": "Phone screen replacement (incl. part)",
-          "b": "from CHF 199"
+          "b": ""
         },
         {
           "a": "Phone battery replacement (incl. part)",
-          "b": "from CHF 99"
+          "b": ""
         },
         {
           "a": "Virus removal & system clean-up",
-          "b": "from CHF 119"
+          "b": ""
         },
         {
           "a": "Windows reinstall",
-          "b": "from CHF 99"
+          "b": ""
         },
         {
           "a": "Data transfer / backup",
-          "b": "from CHF 79"
+          "b": ""
         },
         {
           "a": "SSD / RAM upgrade (labour)",
-          "b": "from CHF 89"
+          "b": ""
         },
         {
           "a": "Remote help online (30 min)",
@@ -703,7 +705,7 @@
           "b": "from CHF 49"
         }
       ],
-      "priceNote": "Indicative prices that depend on model and part (newer iPhones and premium screens cost more). A binding price is quoted before any repair.",
+      "priceNote": "Repair prices depend on the model and the part. Send us your device and the problem and you get a firm quote before we start.",
       "areaH": "Where we work",
       "areaP": "We visit all eleven municipalities of Liechtenstein as well as Sargans and Buchs SG. Home visits in Liechtenstein are free.",
       "faqH": "Common questions",
@@ -726,7 +728,7 @@
         },
         {
           "a": "How much does an iPhone screen repair cost?",
-          "b": "Screen replacement starts at CHF 199 including the part. Newer iPhones and Pro models cost more. Send us your model on WhatsApp and you get the exact price up front."
+          "b": "It depends on the model and the screen; newer iPhones and Pro models cost more. Send us your model on WhatsApp and you get a firm quote up front."
         },
         {
           "a": "How long does a battery or screen swap take?",
@@ -800,7 +802,9 @@
           "a": "Buchs SG",
           "b": "In Buchs SG we also repair phones, laptops and PCs at your home or office. For business laptops that saves you the trip and the downtime."
         }
-      ]
+      ],
+      "quote": "Get a quote",
+      "quoteMsg": "Hello, I would like a quote for: "
     }
   },
   "parts": {
