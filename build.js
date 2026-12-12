@@ -35,14 +35,8 @@ const abs = (url) => SITE + (url === '/' ? '/' : url);
 const homeUrl = (lang) => PAGES.home[lang];
 const pickUrl = (lang) => (lang === 'en' ? '/en#geraet' : '/#geraet');
 
-// ---------- photos (library stand-ins, replace with your own in public/img) ----------
-const PHOTOS = {
-  hero: { src: '/img/phone-repair-02-1920.jpg', w: 1920, h: 1280, pos: '40% 45%', alt: { de: 'Hände halten ein geöffnetes Handy über einer Reparaturwerkbank', en: 'Hands holding an opened phone over a repair bench' }, credit: '<a href="https://commons.wikimedia.org/wiki/File:Phone_Repair_02.jpg">Amuzujoe</a> (CC BY-SA 4.0)' },
-  bench: { src: '/img/soldering-a-0805-1920.jpg', w: 1920, h: 1277, pos: '45% 45%', alt: { de: 'Eine Pinzette setzt ein winziges Bauteil auf eine Platine', en: 'Tweezers placing a tiny part on a circuit board' }, credit: '<a href="https://commons.wikimedia.org/wiki/File:Soldering_a_0805.jpg">Aisart</a> (CC BY-SA 3.0)' },
-  alps: { src: '/img/chairlift-la-crusc-01-1920.jpg', w: 1920, h: 1280, pos: '35% 60%', alt: { de: 'Eine Gondel über einer Bergwiese in der Abenddämmerung', en: 'A gondola over a mountain meadow at dusk' }, credit: '<a href="https://commons.wikimedia.org/wiki/File:Chairlift_La_Crusc_01.jpg">Kritzolina</a> (CC BY-SA 4.0)' },
-};
-const img = (ph, lang, { lcp = false, sizes = '100vw' } = {}) =>
-  `<img src="${ph.src}" width="${ph.w}" height="${ph.h}" alt="${esc(ph.alt[lang])}" sizes="${sizes}" style="object-position:${ph.pos}"${lcp ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">`;
+// Share image for Google, WhatsApp, Facebook (public/og.png, 1200 x 630).
+const OG = { src: '/og.png', w: 1200, h: 630 };
 
 // ---------- icons (Lucide, 24 grid, currentColor) ----------
 const ICON = {
@@ -74,13 +68,14 @@ const LAPTOP_LAYERS = [
   ['deck', '<rect class="s f" x="2" y="2" width="356" height="236" rx="14"/><rect class="s thin" x="30" y="24" width="300" height="112" rx="6"/><path class="s thin" d="M30 52h300M30 80h300M30 108h300M80 24v112M130 24v112M180 24v112M230 24v112M280 24v112"/><rect class="s" x="120" y="156" width="120" height="66" rx="6"/>'],
   ['display', '<rect class="s f2" x="8" y="8" width="344" height="224" rx="10"/><rect class="hi" x="8" y="8" width="344" height="224" rx="10"/>'],
 ];
-const device = (kind, label) => {
+const deviceCore = (kind, extra = '') => {
   const layers = kind === 'phone' ? PHONE_LAYERS : LAPTOP_LAYERS;
   const vb = kind === 'phone' ? '0 0 200 400' : '0 0 360 240';
-  return `<figure class="td__stage blueprint" role="img" aria-label="${esc(label)}">
-<div class="device device--${kind}" aria-hidden="true">${layers.map(([n, svg], i) => `<div class="layer layer--${n}" style="--i:${i}"><svg viewBox="${vb}" preserveAspectRatio="xMidYMid meet">${svg}</svg></div>`).join('')}</div>
-</figure>`;
+  return `<div class="device device--${kind}${extra ? ' ' + extra : ''}" aria-hidden="true">${layers.map(([n, svg], i) => `<div class="layer layer--${n}" style="--i:${i}"><svg viewBox="${vb}" preserveAspectRatio="xMidYMid meet">${svg}</svg></div>`).join('')}</div>`;
 };
+const device = (kind, label) => `<figure class="td__stage blueprint" role="img" aria-label="${esc(label)}">
+${deviceCore(kind)}
+</figure>`;
 
 // ---------- shared chrome ----------
 function head({ lang, key, title, desc, ld = [] }) {
@@ -104,9 +99,9 @@ function head({ lang, key, title, desc, ld = [] }) {
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${abs(url)}">
-<meta property="og:image" content="${SITE}${PHOTOS.hero.src}">
-<meta property="og:image:width" content="${PHOTOS.hero.w}">
-<meta property="og:image:height" content="${PHOTOS.hero.h}">
+<meta property="og:image" content="${SITE}${OG.src}">
+<meta property="og:image:width" content="${OG.w}">
+<meta property="og:image:height" content="${OG.h}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/geist-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -136,7 +131,7 @@ ${langLink}
 </header>`;
 }
 
-function footer(lang, credits) {
+function footer(lang) {
   const t = DATA.T[lang];
   const pages = [['home', t.home], ['svc', t.nav1], ['price', t.nav3], ['area', t.nav4], ['faq', t.nav5]];
   return `<footer class="foot">
@@ -151,7 +146,6 @@ function footer(lang, credits) {
 </div>
 <div class="container foot__base">
 <p>© ${YEAR} FixPoint, Eschen, Liechtenstein</p>
-<p data-credits>${esc(t.photos)}: ${[...new Set(['hero', ...credits])].map((c) => PHOTOS[c].credit).join(', ')}, Wikimedia Commons</p>
 </div>
 </footer>
 <div class="dock" aria-label="${esc(t.fContact)}">
@@ -160,7 +154,7 @@ function footer(lang, credits) {
 </div>`;
 }
 
-function page({ lang, key, title, desc, ld, body, credits = [], data }) {
+function page({ lang, key, title, desc, ld, body, data }) {
   return `<!doctype html>
 <html lang="${lang}">
 <head>
@@ -171,7 +165,7 @@ ${nav(lang, key)}
 <main id="main">
 ${body}
 </main>
-${footer(lang, credits)}
+${footer(lang)}
 ${data ? `<script type="application/json" id="fp-data">${json(data)}</script>` : ''}
 <script src="/assets/site.js" defer></script>
 </body>
@@ -242,7 +236,7 @@ const business = (lang) => {
   const offers = t.rows.map((x) => { const m = String(x.b).match(/CHF\s*(\d+(?:[.,]\d+)?)/i); return m ? { '@type': 'Offer', name: x.a, priceCurrency: 'CHF', price: m[1].replace(',', '.') } : null; }).filter(Boolean);
   return {
     '@context': 'https://schema.org', '@type': 'LocalBusiness', '@id': SITE + '/#business', name: 'FixPoint', url: SITE + '/',
-    description: t.dHome, telephone: '+' + num, image: SITE + PHOTOS.hero.src, logo: SITE + '/favicon.svg',
+    description: t.dHome, telephone: '+' + num, image: SITE + OG.src, logo: SITE + '/favicon.svg',
     address: { '@type': 'PostalAddress', addressLocality: 'Eschen', addressCountry: 'LI' },
     areaServed: DATA.places.map((n) => ({ '@type': 'Place', name: placeName(n) + (isCH(n) ? ', Schweiz' : ', Liechtenstein') })),
     knowsLanguage: ['de', 'en'],
@@ -263,13 +257,15 @@ function home(lang) {
   const svc = t.svc.map((x, i) => `<li><a href="${PAGES.svc[lang]}#svc-${i + 1}">${esc(x.a)}</a></li>`).join('');
   const li = DATA.places.filter((x) => !isCH(x)), ch = DATA.places.filter(isCH);
   const body = `<section class="hero" aria-labelledby="hero-h">
-<div class="hero__media" data-slot="hero" data-alt="${esc(lang === 'de' ? 'Dein eigenes Foto: du bei einer Reparatur, Querformat' : 'Your own photo: you at a repair, landscape')}">${img(PHOTOS.hero, lang, { lcp: true })}</div>
-<div class="hero__scrim" aria-hidden="true"></div>
-<div class="container hero__content">
+<div class="hero__bg blueprint" aria-hidden="true"></div>
+<div class="container hero__grid">
+<div class="hero__content">
 <h1 id="hero-h">${esc(words.join(' '))} <span class="verb">${esc(verb)}</span><br>${esc(t.h1b)}</h1>
 <p class="lead">${esc(t.heroLine)}</p>
 <div class="actions"><a class="btn btn--primary" href="#geraet">${esc(t.heroA)}</a><a class="btn btn--secondary" href="${TEL}">${icon('call', 20)}<span>${esc(t.heroB)}</span></a></div>
 ${lead.length ? `<dl class="readouts">${lead.map((x) => `<div><dt>${esc(x.a)}</dt><dd>${esc(x.b)}</dd></div>`).join('')}</dl>` : ''}
+</div>
+<div class="hero__visual" aria-hidden="true"><div class="hero__float">${deviceCore('phone', 'device--hero')}</div></div>
 </div>
 </section>
 
@@ -293,7 +289,6 @@ ${picker(lang)}
 <div class="container"><ol class="idx">${svc}</ol></div>
 </section>
 
-<figure class="photo-band" data-slot="bench" data-alt="${esc(lang === 'de' ? 'Dein eigenes Foto: deine Werkbank oder Werkzeug, Querformat 21:9' : 'Your own photo: your bench or tools, 21:9 landscape')}">${img(PHOTOS.bench, lang)}</figure>
 
 <section class="section section--l rates" id="preise" aria-labelledby="price-h">
 <div class="container rates__grid">
@@ -310,7 +305,7 @@ ${picker(lang)}
 </section>
 
 ${closeBand(lang)}`;
-  return page({ lang, key: 'home', title: t.tHome, desc: t.dHome, ld: [business(lang), { '@context': 'https://schema.org', '@type': 'WebSite', name: 'FixPoint', url: SITE + '/', inLanguage: lang }], body, credits: ['hero', 'bench'], data: pickerData(lang) });
+  return page({ lang, key: 'home', title: t.tHome, desc: t.dHome, ld: [business(lang), { '@context': 'https://schema.org', '@type': 'WebSite', name: 'FixPoint', url: SITE + '/', inLanguage: lang }], body, data: pickerData(lang) });
 }
 
 function services(lang) {
@@ -382,7 +377,6 @@ function area(lang) {
 <div><h2 class="h-item">${esc(t.areaLI)}</h2><ul class="where__list">${li.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
 ${ch.length ? `<div><h2 class="h-item">${esc(t.areaCH)}</h2><ul class="where__list">${ch.map((x) => `<li>${esc(placeName(x))}</li>`).join('')}</ul></div>` : ''}
 </div>
-<figure class="where__photo" data-slot="alps" data-alt="${esc(lang === 'de' ? 'Dein eigenes Foto aus Liechtenstein, Hochformat' : 'Your own photo from Liechtenstein, portrait')}">${img(PHOTOS.alps, lang, { sizes: '(min-width: 60rem) 45vw, 100vw' })}</figure>
 </div>
 </section>
 
@@ -394,7 +388,7 @@ ${travel.length ? `<section class="section band" aria-labelledby="travel-h">
 </section>` : ''}
 
 ${closeBand(lang)}`;
-  return page({ lang, key: 'area', title: t.tArea, desc: t.dArea, ld: [crumbsLd(lang, 'area', t.nav4), business(lang)], body, credits: ['alps'] });
+  return page({ lang, key: 'area', title: t.tArea, desc: t.dArea, ld: [crumbsLd(lang, 'area', t.nav4), business(lang)], body });
 }
 
 function faq(lang) {

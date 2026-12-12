@@ -14,7 +14,7 @@ German at `/`, `/leistungen`, `/preise`, `/einsatzgebiet`, `/fragen`; English at
 Every page has its own title, description, canonical link and hreflang links; `sitemap.xml` and `robots.txt` are generated on every build.
 
 ## Photos
-`public/img/` holds stand-in photos from Wikimedia Commons (credited in the footer). To use your own, replace a file with one of the same name (landscape, about 1920 px wide), or change the paths in `build.js` under `PHOTOS` and remove the credit.
+The site uses no photos: the hero and the teardown are drawn in code (`PHONE_LAYERS` and `LAPTOP_LAYERS` in `build.js`). `public/og.png` is the share image Google, WhatsApp and Facebook show for links.
 
 ## One-time setup in Vercel (Project -> Settings -> Environment Variables)
 - `ADMIN_PASSWORD` - a long, unique password (the admin page asks for it when saving)
@@ -27,7 +27,7 @@ Then redeploy once so the variables apply.
 - `content.json` - all data and texts (the admin edits this file; you can also edit it on GitHub)
 - `build.js` - builds every page into `dist/` (run `npm run build` to check locally)
 - `src/styles/` - the design (`tokens.css` colours and type, `base.css`, `site.css`). `src/scripts/site.js` - the device picker and menu
-- `public/` - legal pages, admin page, favicon, photos
+- `public/` - legal pages, admin page, favicon, share image (og.png)
 - `api/save.js` - the save function (checks the password, validates, commits to GitHub)
 
 Keep the folder structure when uploading (drag the folders `api`, `src` and `public` into GitHub's upload page, plus the files in the root).
