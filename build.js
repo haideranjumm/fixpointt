@@ -2,7 +2,7 @@
 // plus assets, fonts, sitemap.xml, robots.txt, the legal pages and the admin.
 const fs = require('fs'), path = require('path');
 const p = (...a) => path.join(__dirname, ...a);
-const need = ['content.json', 'src/styles/site.css', 'src/styles/tokens.css', 'src/styles/base.css', 'src/scripts/site.js', 'public/admin/index.html'];
+const need = ['content.json', 'src/styles/site.css', 'src/styles/tokens.css', 'src/styles/base.css', 'src/scripts/site.js', 'src/scripts/viewer.js', 'src/scripts/fx.js', 'public/admin/index.html'];
 const missing = need.filter((f) => !fs.existsSync(p(f)));
 if (missing.length) { console.error('Missing files: ' + missing.join(', ') + '. Upload them to the repository, keeping the folder names.'); process.exit(1); }
 const r = (f) => fs.readFileSync(p(f), 'utf8');
@@ -161,6 +161,7 @@ function page({ lang, key, title, desc, ld, body, data }) {
 ${head({ lang, key, title, desc, ld })}
 </head>
 <body class="p-${key}">
+<canvas class="fx" data-fx aria-hidden="true"></canvas>
 ${nav(lang, key)}
 <main id="main">
 ${body}
@@ -174,11 +175,11 @@ ${data ? `<script type="application/json" id="fp-data">${json(data)}</script>` :
 }
 
 // ---------- sections ----------
-const banner = (lang, key, h1, lead) => {
+const banner = (lang, key, h1, lead, crumb = h1) => {
   const t = DATA.T[lang];
   return `<section class="banner">
 <div class="container">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="${homeUrl(lang)}">${esc(t.home)}</a><span aria-hidden="true">/</span><span aria-current="page">${esc(h1)}</span></nav>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="${homeUrl(lang)}">${esc(t.home)}</a><span aria-hidden="true">/</span><span aria-current="page">${esc(crumb)}</span></nav>
 <h1>${esc(h1)}</h1>
 ${lead ? `<p class="lead">${esc(lead)}</p>` : ''}
 </div>
@@ -208,6 +209,14 @@ const picker = (lang) => {
 <div class="picker__head">
 <h2 id="pick-h">${esc(t.pickH)}</h2>
 <p class="lead">${esc(t.pickP)}</p>
+</div>
+<div class="picker__stage">
+<div class="v3 blueprint" data-v3>
+<div class="v3__canvas" data-v3-canvas aria-hidden="true"></div>
+<p class="v3__tip" data-v3-tip hidden></p>
+<p class="visually-hidden">${esc(t.v3label)}</p>
+<div class="v3__bar"><p class="v3__hint">${esc(t.v3hint)}</p><button type="button" class="chip v3__btn" data-v3-explode aria-pressed="false">${esc(t.v3open)}</button></div>
+</div>
 <p class="picker__note">${esc(t.sumNote)}</p>
 </div>
 <div class="picker__tool" data-picker>
@@ -227,7 +236,7 @@ const picker = (lang) => {
 
 const pickerData = (lang) => {
   const t = DATA.T[lang];
-  return { L: L(lang), phone: DATA.phone, fix: DATA.fix, devices: DATA.devices, t: { none: t.none, hi: t.hi, lD: t.lD, lB: t.lB, lM: t.lM, lF: t.lF } };
+  return { L: L(lang), phone: DATA.phone, fix: DATA.fix, devices: DATA.devices, parts: DATA.parts || {}, t: { none: t.none, hi: t.hi, lD: t.lD, lB: t.lB, lM: t.lM, lF: t.lF, v3open: t.v3open, v3close: t.v3close } };
 };
 
 // ---------- JSON-LD ----------
@@ -260,12 +269,19 @@ function home(lang) {
 <div class="hero__bg blueprint" aria-hidden="true"></div>
 <div class="container hero__grid">
 <div class="hero__content">
-<h1 id="hero-h">${esc(words.join(' '))} <span class="verb">${esc(verb)}</span><br>${esc(t.h1b)}</h1>
+<h1 id="hero-h"><span class="hero__kicker">${esc(t.h1k)}</span> ${esc(words.join(' '))} <span class="verb">${esc(verb)}</span><br>${esc(t.h1b)}</h1>
 <p class="lead">${esc(t.heroLine)}</p>
 <div class="actions"><a class="btn btn--primary" href="#geraet">${esc(t.heroA)}</a><a class="btn btn--secondary" href="${TEL}">${icon('call', 20)}<span>${esc(t.heroB)}</span></a></div>
 ${lead.length ? `<dl class="readouts">${lead.map((x) => `<div><dt>${esc(x.a)}</dt><dd>${esc(x.b)}</dd></div>`).join('')}</dl>` : ''}
 </div>
 <div class="hero__visual" aria-hidden="true"><div class="hero__float">${deviceCore('phone', 'device--hero')}</div></div>
+</div>
+</section>
+
+<section class="section section--s intro" aria-labelledby="intro-h">
+<div class="container">
+<h2 id="intro-h">${esc(t.introH)}</h2>
+<ul class="intro__grid">${t.intro.map((x) => `<li><h3>${esc(x.a)}</h3><p>${esc(x.b)}</p></li>`).join('')}</ul>
 </div>
 </section>
 
@@ -311,7 +327,7 @@ ${closeBand(lang)}`;
 function services(lang) {
   const t = DATA.T[lang], l = L(lang);
   const devs = Object.values(DATA.devices).map((d) => `<div class="devs__col"><h3>${esc(d.l[l])}</h3><dl>${Object.entries(d.b).map(([b, ms]) => `<div><dt>${esc(b)}</dt>${ms.length ? `<dd>${ms.map((m) => esc(l ? m.replace('Serie', 'series') : m)).join(', ')}</dd>` : ''}</div>`).join('')}</dl></div>`).join('');
-  const body = `${banner(lang, 'svc', t.svcH, t.sub)}
+  const body = `${banner(lang, 'svc', t.h1Svc, t.sub, t.nav1)}
 
 <section class="td td--laptop" aria-label="${esc(t.svcH)}">
 <div class="container">
@@ -342,7 +358,7 @@ ${closeBand(lang)}`;
 
 function prices(lang) {
   const t = DATA.T[lang];
-  const body = `${banner(lang, 'price', t.priceH, t.priceP)}
+  const body = `${banner(lang, 'price', t.h1Price, t.priceP, t.nav3)}
 
 <section class="section section--s">
 <div class="container">
@@ -369,7 +385,7 @@ function area(lang) {
   const t = DATA.T[lang];
   const li = DATA.places.filter((x) => !isCH(x)), ch = DATA.places.filter(isCH);
   const travel = t.rows.filter((x) => /anfahrt|hausbesuch|travel|home visit|fernhilfe|remote/i.test(x.a));
-  const body = `${banner(lang, 'area', t.areaH, t.areaP)}
+  const body = `${banner(lang, 'area', t.h1Area, t.areaP, t.nav4)}
 
 <section class="section section--s">
 <div class="container where">
@@ -377,6 +393,13 @@ function area(lang) {
 <div><h2 class="h-item">${esc(t.areaLI)}</h2><ul class="where__list">${li.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
 ${ch.length ? `<div><h2 class="h-item">${esc(t.areaCH)}</h2><ul class="where__list">${ch.map((x) => `<li>${esc(placeName(x))}</li>`).join('')}</ul></div>` : ''}
 </div>
+</div>
+</section>
+
+<section class="section section--s towns" aria-labelledby="towns-h">
+<div class="container">
+<h2 id="towns-h">${esc(t.townsH)}</h2>
+<ul class="intro__grid towns__grid">${t.towns.map((x) => `<li><h3>${esc(x.a)}</h3><p>${esc(x.b)}</p></li>`).join('')}</ul>
 </div>
 </section>
 
@@ -393,7 +416,7 @@ ${closeBand(lang)}`;
 
 function faq(lang) {
   const t = DATA.T[lang];
-  const body = `${banner(lang, 'faq', t.faqH, '')}
+  const body = `${banner(lang, 'faq', t.h1Faq, '', t.nav5)}
 
 <section class="section section--s">
 <div class="container">
@@ -454,7 +477,9 @@ for (const [pkg, f] of FONTS) {
   out('fonts/' + f, fs.readFileSync(src));
 }
 out('assets/site.css', css());
-out('assets/site.js', r('src/scripts/site.js'));
+out('assets/site.js', r('src/scripts/site.js') + '\n' + r('src/scripts/fx.js'));
+// The 3D picker: three.js bundled into one file, loaded by site.js only when the picker is near.
+require('esbuild').buildSync({ entryPoints: [p('src/scripts/viewer.js')], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: p('dist/assets/viewer.js'), legalComments: 'eof', logLevel: 'warning' });
 let count = 0;
 for (const k of Object.keys(PAGES)) for (const lang of LANGS) {
   const html = BUILDERS[k](lang);

@@ -21,6 +21,8 @@ Then redeploy once so the variables apply.
 ## Files
 - `content.json` - all data and texts (the admin edits this file; you can also edit it on GitHub)
 - `build.js` - builds every page into `dist/` (run `npm run build` to check locally)
+- `src/scripts/viewer.js` - the rotatable 3D device in the picker (three.js, bundled by `build.js` into `assets/viewer.js` and loaded only when the picker comes into view). Part names are in `content.json` under `parts`
+- `src/scripts/fx.js` - the background animation (circuit traces with neon pulses)
 - `src/styles/` - the design (`tokens.css` colours and type, `base.css`, `site.css`). `src/scripts/site.js` - the device picker and menu
 - `public/` - legal pages, admin page, favicon, share image (og.png)
 - `api/save.js` - the save function (checks the password, validates, commits to GitHub)

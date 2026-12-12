@@ -243,8 +243,8 @@
       "cta": "Termin anfragen",
       "h1a": "Wir reparieren",
       "h1b": "bei dir zu Hause.",
-      "heroLine": "Handy, Laptop und PC. Wir kommen zu dir und nennen dir den Preis vorab.",
-      "sub": "Kein Weg in die Stadt, keine Wartezeit im Laden. Wir kommen zu dir, holen dein Gerät ab oder helfen per Fernwartung. Klare Preise vorab.",
+      "heroLine": "Display, Akku, langsamer Laptop oder Viren: Wir kommen zu dir nach Hause, in Liechtenstein, Sargans und Buchs. Den Preis kennst du, bevor wir anfangen.",
+      "sub": "Display, Akku, Ladebuchse, Wasserschaden, langsamer Laptop oder verlorene Daten: Wir reparieren Handys, Tablets, Laptops und PCs in Liechtenstein, Sargans und Buchs, bei dir zu Hause oder per Abholung.",
       "heroA": "Reparatur anfragen",
       "heroB": "Jetzt anrufen",
       "tdP": "Scroll weiter: So sieht eine Display-Reparatur von innen aus.",
@@ -265,14 +265,14 @@
       "photos": "Fotos",
       "tHome": "Handy & Laptop Reparatur Liechtenstein | Hausbesuch | FixPoint",
       "dHome": "Handy-, Laptop- und PC-Reparatur bei dir zu Hause in Liechtenstein, Sargans und Buchs SG. Hausbesuch in Liechtenstein kostenlos, Preis vorab.",
-      "tSvc": "Leistungen: Display, Akku, Viren, Backup & mehr | FixPoint",
-      "dSvc": "Display- und Akkutausch, langsame Laptops, Virenentfernung, Datenübertragung und Überhitzung. iPhone, Samsung, MacBook, Lenovo, HP und mehr.",
+      "tSvc": "Handy, iPhone & Laptop Reparatur: Leistungen | FixPoint",
+      "dSvc": "iPhone- und Samsung-Display, Akku, Ladebuchse, Wasserschaden, Laptop- und PC-Reparatur, Viren und Datenrettung. Mit Hausbesuch in Liechtenstein.",
       "tPrice": "Preise für Handy- und Laptop-Reparatur | FixPoint Liechtenstein",
       "dPrice": "Transparente Richtpreise: Diagnose CHF 29, Hausbesuch in Liechtenstein kostenlos, Handy-Display ab CHF 199, Akku ab CHF 99.",
-      "tArea": "Reparatur-Hausbesuch in ganz Liechtenstein | FixPoint",
-      "dArea": "Wir reparieren Handys, Laptops und PCs bei dir zu Hause in ganz Liechtenstein sowie in Sargans und Buchs SG. Fernhilfe überall.",
-      "tFaq": "Häufige Fragen zur Handy- und Laptop-Reparatur | FixPoint",
-      "dFaq": "Datensicherheit, Garantie, Kosten bei nicht reparierbaren Geräten und Termine: Antworten zur Reparatur mit Hausbesuch.",
+      "tArea": "Hausbesuch in Liechtenstein, Sargans & Buchs | FixPoint",
+      "dArea": "Handy-, Laptop- und PC-Reparatur bei dir zu Hause in allen elf Gemeinden Liechtensteins sowie in Sargans und Buchs SG. Hausbesuch in Liechtenstein kostenlos.",
+      "tFaq": "Fragen zur Handy- & Laptop-Reparatur | FixPoint",
+      "dFaq": "Was kostet ein iPhone-Display, wie lange dauert ein Akkutausch, was tun bei Wasserschaden? Antworten zur Reparatur mit Hausbesuch in Liechtenstein.",
       "bens": [
         {
           "a": "Hausbesuch",
@@ -304,28 +304,48 @@
       "svcH": "Was wir für dich reparieren",
       "svc": [
         {
-          "a": "Handy-Display & Akku",
-          "b": "Gesprungenes Display, schwacher Akku, defekte Ladebuchse. iPhone und Android."
+          "a": "iPhone Display Reparatur",
+          "b": "Gesprungenes Glas, Streifen oder ein schwarzer Bildschirm: Wir tauschen das Display aller gängigen iPhone-Modelle. Vorher sagst du uns dein Modell, wir nennen Teil und Preis."
         },
         {
-          "a": "Laptop & PC langsam",
-          "b": "Bereinigung, Windows-Neuinstallation, SSD- und RAM-Upgrade für spürbar mehr Tempo."
+          "a": "Samsung & Android Display",
+          "b": "Display-Tausch für Samsung Galaxy, Google Pixel, Xiaomi und Huawei, auch bei Touch-Problemen oder grünen Linien nach einem Sturz."
         },
         {
-          "a": "Viren & Malware",
-          "b": "Schadsoftware entfernen, Sicherheit einrichten, Tipps für die Zukunft."
+          "a": "Handy-Akku tauschen",
+          "b": "Hält dein Handy keinen Tag mehr durch oder schaltet es sich bei 20 % aus? Ein neuer Akku macht es wieder alltagstauglich, meist viel günstiger als ein neues Gerät."
         },
         {
-          "a": "Datenübertragung & Backup",
-          "b": "Fotos, Kontakte und Dateien sicher aufs neue Gerät bringen oder dauerhaft sichern."
+          "a": "Ladebuchse & Kamera",
+          "b": "Lädt nur noch im richtigen Winkel? Oft reicht eine gründliche Reinigung, sonst tauschen wir die Ladebuchse. Auch unscharfe oder gesprungene Kameras reparieren wir."
+        },
+        {
+          "a": "Wasserschaden",
+          "b": "Handy ins Wasser gefallen? Nicht einschalten, nicht laden, sofort melden. Je früher wir das Gerät öffnen und trocknen, desto besser die Chancen für Gerät und Daten."
+        },
+        {
+          "a": "Laptop Reparatur",
+          "b": "Display, Tastatur, Akku oder Scharnier: Wir reparieren MacBook, Lenovo ThinkPad, HP, Dell, Asus und Acer. Ist der Laptop nur langsam, helfen Bereinigung und SSD-Upgrade."
+        },
+        {
+          "a": "Computer & PC schneller machen",
+          "b": "Bereinigung, Windows-Neuinstallation, SSD- und RAM-Upgrade für Desktop- und Gaming-PCs. Danach startet und arbeitet dein Computer spürbar schneller."
+        },
+        {
+          "a": "Viren & Malware entfernen",
+          "b": "Schadsoftware, nervige Pop-ups und gefälschte Warnungen entfernen, Sicherheit richtig einrichten und dir zeigen, worauf du künftig achten solltest."
+        },
+        {
+          "a": "Datenrettung & Backup",
+          "b": "Fotos, Kontakte und Dateien sicher aufs neue Gerät übertragen oder von einem Gerät retten, das nicht mehr startet. Auf Wunsch richten wir ein automatisches Backup ein."
         },
         {
           "a": "Überhitzung & Lüfter",
-          "b": "Reinigung und neue Wärmeleitpaste, wenn dein Laptop heiss oder laut wird."
+          "b": "Reinigung und neue Wärmeleitpaste, wenn dein Laptop heiss, laut oder plötzlich langsam wird."
         },
         {
           "a": "WLAN, Drucker & E-Mail",
-          "b": "Netzwerk, Drucker und Konten einrichten, zu Hause und im Büro."
+          "b": "Netzwerk, Drucker und Konten einrichten, zu Hause und im Büro, damit alles zuverlässig zusammenspielt."
         }
       ],
       "stepsH": "So einfach geht es",
@@ -401,7 +421,7 @@
       ],
       "priceNote": "Richtpreise, abhängig von Modell und Teil (neuere iPhones und Premium-Displays kosten mehr). Der Preis wird vor der Reparatur verbindlich genannt.",
       "areaH": "Wo wir unterwegs sind",
-      "areaP": "Hausbesuche in ganz Liechtenstein sowie in Sargans, Buchs SG und Umgebung. Andere Orte auf Anfrage, Fernhilfe ist überall möglich.",
+      "areaP": "Wir kommen in alle elf Gemeinden Liechtensteins sowie nach Sargans und Buchs SG. Der Hausbesuch in Liechtenstein ist kostenlos.",
       "faqH": "Häufige Fragen",
       "faq": [
         {
@@ -419,6 +439,26 @@
         {
           "a": "Wann habt ihr Zeit?",
           "b": "Flexibel: Termine nach Vereinbarung, auch abends und am Wochenende."
+        },
+        {
+          "a": "Was kostet eine iPhone-Display-Reparatur?",
+          "b": "Der Display-Tausch beginnt bei CHF 199 inklusive Teil. Neuere iPhones und Pro-Modelle kosten mehr. Schick uns dein Modell per WhatsApp, dann bekommst du den genauen Preis vorab."
+        },
+        {
+          "a": "Wie lange dauert ein Akku- oder Display-Tausch?",
+          "b": "Ist das Teil vorrätig, geht es meist schnell und direkt bei dir. Muss es bestellt werden, sagen wir dir vorher, wann es da ist."
+        },
+        {
+          "a": "Was soll ich bei einem Wasserschaden tun?",
+          "b": "Gerät sofort ausschalten, nicht laden und nicht in Reis legen. Melde dich gleich per WhatsApp oder Telefon, damit wir es so schnell wie möglich öffnen und trocknen können."
+        },
+        {
+          "a": "Kommt ihr auch nach Sargans und Buchs?",
+          "b": "Ja. Neben ganz Liechtenstein reparieren wir auch in Sargans und Buchs SG vor Ort, für eine kleine Anfahrtspauschale."
+        },
+        {
+          "a": "Repariert ihr auch MacBooks und Gaming-PCs?",
+          "b": "Ja: MacBook Air und Pro, Windows-Laptops von Lenovo, HP, Dell, Asus und Acer sowie Desktop- und Gaming-PCs."
         }
       ],
       "contH": "Jetzt Termin anfragen",
@@ -431,7 +471,54 @@
       "lB": "Marke",
       "lM": "Modell",
       "lF": "Problem",
-      "hi": "Hallo, ich möchte eine Reparatur anfragen."
+      "hi": "Hallo, ich möchte eine Reparatur anfragen.",
+      "h1k": "Handy-, Laptop- & PC-Reparatur in Liechtenstein",
+      "h1Svc": "Handy-, iPhone- & Laptop-Reparatur: unsere Leistungen",
+      "h1Price": "Preise für Handy-, iPhone- & Laptop-Reparatur",
+      "h1Area": "Reparatur mit Hausbesuch in Liechtenstein, Sargans & Buchs",
+      "h1Faq": "Fragen zur Handy- & Laptop-Reparatur in Liechtenstein",
+      "introH": "Reparatur bei dir zu Hause statt Warten im Laden",
+      "townsH": "Handy & Laptop Reparatur in deiner Gemeinde",
+      "v3hint": "Ziehen zum Drehen. Tippe ein Teil an, um es auszuwählen.",
+      "v3open": "Zerlegen",
+      "v3close": "Zusammensetzen",
+      "v3label": "3D-Modell deines Geräts. Die Auswahl funktioniert auch mit den Knöpfen daneben.",
+      "intro": [
+        {
+          "a": "Handy Reparatur vor Ort",
+          "b": "Gesprungenes iPhone-Display, ein Akku, der keinen Tag mehr hält, oder eine Ladebuchse, die nur noch im richtigen Winkel lädt: Liegt das Teil bereit, tauschen wir es direkt bei dir in Vaduz, Schaan, Eschen oder Balzers."
+        },
+        {
+          "a": "Laptop & Computer Reparatur",
+          "b": "Dein Laptop ist langsam, wird heiss oder startet nicht mehr? Wir reinigen Lüfter, rüsten SSD und RAM auf, entfernen Viren und richten Windows oder macOS neu ein, bei dir zu Hause oder per Abholung."
+        },
+        {
+          "a": "Liechtenstein, Sargans & Buchs",
+          "b": "Wir sind in allen elf Gemeinden Liechtensteins unterwegs, der Hausbesuch ist dort kostenlos. In Sargans und Buchs SG kommen wir für eine kleine Anfahrtspauschale vorbei."
+        }
+      ],
+      "towns": [
+        {
+          "a": "Vaduz, Schaan & Planken",
+          "b": "Im Zentrum des Landes sind wir besonders oft unterwegs. Ob Handy-Display im Büro in Vaduz oder langsamer Laptop zu Hause in Schaan: Wir kommen zu dir, auch abends und am Wochenende."
+        },
+        {
+          "a": "Eschen, Nendeln, Mauren & Unterland",
+          "b": "Von Eschen aus sind wir schnell in Nendeln, Mauren, Gamprin, Ruggell und Schellenberg. Handy-Reparatur, Laptop-Service und PC-Hilfe direkt bei dir, ohne Anfahrtskosten."
+        },
+        {
+          "a": "Triesen, Balzers & Triesenberg",
+          "b": "Auch im Oberland und am Berg reparieren wir vor Ort: Akku- und Display-Tausch, Datenübertragung aufs neue Handy oder WLAN-Probleme im ganzen Haus."
+        },
+        {
+          "a": "Sargans",
+          "b": "In Sargans kommen wir für eine kleine Anfahrtspauschale zu dir nach Hause. Du sparst dir den Weg in die Stadt und hast dein Handy oder deinen Laptop schnell wieder."
+        },
+        {
+          "a": "Buchs SG",
+          "b": "Auch in Buchs SG reparieren wir Handys, Laptops und PCs bei dir zu Hause oder im Büro. Gerade bei Geschäfts-Laptops sparst du so Weg und Ausfallzeit."
+        }
+      ]
     },
     "en": {
       "nav1": "Services",
@@ -442,8 +529,8 @@
       "cta": "Book a visit",
       "h1a": "We repair",
       "h1b": "it at your place.",
-      "heroLine": "Phone, laptop and PC. We come to you and quote the price up front.",
-      "sub": "No trip into town, no waiting in a shop. We come to you, pick up your device or help remotely. Clear prices up front.",
+      "heroLine": "Screen, battery, slow laptop or viruses: we come to your home in Liechtenstein, Sargans and Buchs. You know the price before we start.",
+      "sub": "Screen, battery, charging port, water damage, a slow laptop or lost data: we repair phones, tablets, laptops and PCs in Liechtenstein, Sargans and Buchs, at your home or with pick-up.",
       "heroA": "Request a repair",
       "heroB": "Call now",
       "tdP": "Keep scrolling to see what a screen repair looks like inside.",
@@ -464,14 +551,14 @@
       "photos": "Photos",
       "tHome": "Phone & Laptop Repair at Home in Liechtenstein | FixPoint",
       "dHome": "Phone, laptop and PC repair at your home in Liechtenstein, Sargans and Buchs SG. Free home visits in Liechtenstein, price up front.",
-      "tSvc": "Screen, Battery, Virus & Backup Services | FixPoint",
-      "dSvc": "Screen and battery replacement, slow laptops, virus removal, data transfer and overheating. iPhone, Samsung, MacBook, Lenovo, HP and more.",
+      "tSvc": "Phone, iPhone & Laptop Repair Services | FixPoint",
+      "dSvc": "iPhone and Samsung screens, batteries, charging ports, water damage, laptop and PC repair, viruses and data recovery. Home visits in Liechtenstein.",
       "tPrice": "Phone and Laptop Repair Prices | FixPoint Liechtenstein",
       "dPrice": "Transparent prices: diagnosis CHF 29, free home visits in Liechtenstein, phone screens from CHF 199, batteries from CHF 99.",
-      "tArea": "Home Repair Visits Across Liechtenstein | FixPoint",
-      "dArea": "We repair phones, laptops and PCs at your home across Liechtenstein and in Sargans and Buchs SG. Remote help anywhere.",
-      "tFaq": "Phone and Laptop Repair FAQ | FixPoint",
-      "dFaq": "Data safety, warranty, costs when a device cannot be repaired, and appointments: answers about repairs with home visits.",
+      "tArea": "Home Repairs in Liechtenstein, Sargans & Buchs | FixPoint",
+      "dArea": "Phone, laptop and PC repair at your home in all eleven municipalities of Liechtenstein and in Sargans and Buchs SG. Free home visits in Liechtenstein.",
+      "tFaq": "Phone & Laptop Repair Questions | FixPoint",
+      "dFaq": "What does an iPhone screen cost, how long does a battery swap take, what to do after water damage? Answers about repairs with home visits in Liechtenstein.",
       "bens": [
         {
           "a": "Home visits",
@@ -503,28 +590,48 @@
       "svcH": "What we repair",
       "svc": [
         {
-          "a": "Phone screen & battery",
-          "b": "Cracked screen, weak battery, faulty charging port. iPhone and Android."
+          "a": "iPhone screen repair",
+          "b": "Cracked glass, lines or a black screen: we replace the screen on all common iPhone models. Tell us your model first and we name the part and the price."
         },
         {
-          "a": "Slow laptop & PC",
-          "b": "Clean-up, Windows reinstall, SSD and RAM upgrades for a real speed boost."
+          "a": "Samsung & Android screens",
+          "b": "Screen replacement for Samsung Galaxy, Google Pixel, Xiaomi and Huawei, including touch problems or green lines after a drop."
         },
         {
-          "a": "Viruses & malware",
-          "b": "Remove malware, set up security and show you how to stay safe."
+          "a": "Phone battery replacement",
+          "b": "Does your phone no longer last the day, or switch off at 20 %? A new battery makes it reliable again, usually for far less than a new device."
         },
         {
-          "a": "Data transfer & backup",
-          "b": "Move photos, contacts and files to a new device safely, or back them up."
+          "a": "Charging port & camera",
+          "b": "Only charges at the right angle? Often a thorough clean is enough, otherwise we replace the port. We also fix blurry or cracked cameras."
         },
         {
-          "a": "Overheating & fan",
-          "b": "Cleaning and new thermal paste if your laptop runs hot or loud."
+          "a": "Water damage",
+          "b": "Dropped your phone in water? Don't switch it on, don't charge it, call us right away. The sooner we open and dry it, the better the chances for the device and your data."
+        },
+        {
+          "a": "Laptop repair",
+          "b": "Screen, keyboard, battery or hinge: we repair MacBook, Lenovo ThinkPad, HP, Dell, Asus and Acer. If the laptop is just slow, a clean-up and an SSD upgrade help."
+        },
+        {
+          "a": "Speed up your computer & PC",
+          "b": "Clean-up, Windows reinstall, SSD and RAM upgrades for desktop and gaming PCs. Afterwards your computer starts and works noticeably faster."
+        },
+        {
+          "a": "Virus & malware removal",
+          "b": "We remove malware, pop-ups and fake warnings, set up proper security and show you what to watch out for."
+        },
+        {
+          "a": "Data recovery & backup",
+          "b": "Move photos, contacts and files safely to a new device, or rescue them from one that no longer starts. On request we set up automatic backups."
+        },
+        {
+          "a": "Overheating & fans",
+          "b": "Cleaning and fresh thermal paste when your laptop gets hot, loud or suddenly slow."
         },
         {
           "a": "Wi-Fi, printer & email",
-          "b": "Set up network, printer and accounts at home and in the office."
+          "b": "Network, printer and account setup at home and in the office, so everything works together reliably."
         }
       ],
       "stepsH": "How it works",
@@ -600,7 +707,7 @@
       ],
       "priceNote": "Indicative prices that depend on model and part (newer iPhones and premium screens cost more). A binding price is quoted before any repair.",
       "areaH": "Where we work",
-      "areaP": "Home visits across Liechtenstein and in Sargans, Buchs SG and the surrounding area. Other places on request, remote help works anywhere.",
+      "areaP": "We visit all eleven municipalities of Liechtenstein as well as Sargans and Buchs SG. Home visits in Liechtenstein are free.",
       "faqH": "Common questions",
       "faq": [
         {
@@ -618,6 +725,26 @@
         {
           "a": "When are you available?",
           "b": "Flexible: appointments by arrangement, including evenings and weekends."
+        },
+        {
+          "a": "How much does an iPhone screen repair cost?",
+          "b": "Screen replacement starts at CHF 199 including the part. Newer iPhones and Pro models cost more. Send us your model on WhatsApp and you get the exact price up front."
+        },
+        {
+          "a": "How long does a battery or screen swap take?",
+          "b": "If the part is in stock it is usually quick and done at your home. If it has to be ordered, we tell you in advance when it arrives."
+        },
+        {
+          "a": "What should I do after water damage?",
+          "b": "Switch the device off right away, don't charge it and don't put it in rice. Contact us by WhatsApp or phone so we can open and dry it as soon as possible."
+        },
+        {
+          "a": "Do you also come to Sargans and Buchs?",
+          "b": "Yes. Besides all of Liechtenstein, we also repair on site in Sargans and Buchs SG, for a small travel fee."
+        },
+        {
+          "a": "Do you also repair MacBooks and gaming PCs?",
+          "b": "Yes: MacBook Air and Pro, Windows laptops from Lenovo, HP, Dell, Asus and Acer, and desktop and gaming PCs."
         }
       ],
       "contH": "Request an appointment",
@@ -630,7 +757,128 @@
       "lB": "Brand",
       "lM": "Model",
       "lF": "Problem",
-      "hi": "Hello, I would like to request a repair."
+      "hi": "Hello, I would like to request a repair.",
+      "h1k": "Phone, laptop & PC repair in Liechtenstein",
+      "h1Svc": "Phone, iPhone & laptop repair: our services",
+      "h1Price": "Prices for phone, iPhone & laptop repair",
+      "h1Area": "Repairs at your home in Liechtenstein, Sargans & Buchs",
+      "h1Faq": "Questions about phone & laptop repair in Liechtenstein",
+      "introH": "Repairs at your home instead of waiting in a shop",
+      "townsH": "Phone & laptop repair in your town",
+      "v3hint": "Drag to rotate. Tap a part to select it.",
+      "v3open": "Take apart",
+      "v3close": "Put together",
+      "v3label": "3D model of your device. You can also choose with the buttons next to it.",
+      "intro": [
+        {
+          "a": "Phone repair on site",
+          "b": "A cracked iPhone screen, a battery that no longer lasts the day, or a charging port that only works at the right angle: if the part is in stock, we replace it right at your home in Vaduz, Schaan, Eschen or Balzers."
+        },
+        {
+          "a": "Laptop & computer repair",
+          "b": "Is your laptop slow, running hot or not starting? We clean fans, upgrade SSD and RAM, remove viruses and reinstall Windows or macOS, at your home or with pick-up."
+        },
+        {
+          "a": "Liechtenstein, Sargans & Buchs",
+          "b": "We cover all eleven municipalities of Liechtenstein, where home visits are free. In Sargans and Buchs SG we come by for a small travel fee."
+        }
+      ],
+      "towns": [
+        {
+          "a": "Vaduz, Schaan & Planken",
+          "b": "We are in the centre of the country most often. Whether it's a phone screen at your office in Vaduz or a slow laptop at home in Schaan: we come to you, evenings and weekends too."
+        },
+        {
+          "a": "Eschen, Nendeln, Mauren & the Unterland",
+          "b": "From Eschen we are quickly in Nendeln, Mauren, Gamprin, Ruggell and Schellenberg. Phone repair, laptop service and PC help at your door, with no travel fee."
+        },
+        {
+          "a": "Triesen, Balzers & Triesenberg",
+          "b": "We also repair on site in the Oberland and up the mountain: battery and screen swaps, moving data to a new phone, or Wi-Fi problems around the house."
+        },
+        {
+          "a": "Sargans",
+          "b": "In Sargans we come to your home for a small travel fee. You skip the trip into town and get your phone or laptop back quickly."
+        },
+        {
+          "a": "Buchs SG",
+          "b": "In Buchs SG we also repair phones, laptops and PCs at your home or office. For business laptops that saves you the trip and the downtime."
+        }
+      ]
     }
+  },
+  "parts": {
+    "glass": [
+      "Glas & Display",
+      "Glass & screen"
+    ],
+    "screen": [
+      "Display",
+      "Screen"
+    ],
+    "battery": [
+      "Akku",
+      "Battery"
+    ],
+    "board": [
+      "Hauptplatine",
+      "Logic board"
+    ],
+    "camera": [
+      "Kamera",
+      "Camera"
+    ],
+    "port": [
+      "Ladebuchse",
+      "Charging port"
+    ],
+    "frame": [
+      "Rahmen",
+      "Frame"
+    ],
+    "back": [
+      "Rückseite",
+      "Back cover"
+    ],
+    "keyboard": [
+      "Tastatur",
+      "Keyboard"
+    ],
+    "fan": [
+      "Lüfter",
+      "Fan"
+    ],
+    "ssd": [
+      "SSD / Speicher",
+      "SSD / storage"
+    ],
+    "ram": [
+      "Arbeitsspeicher (RAM)",
+      "Memory (RAM)"
+    ],
+    "case": [
+      "Gehäuse",
+      "Case"
+    ],
+    "psu": [
+      "Netzteil",
+      "Power supply"
+    ],
+    "gpu": [
+      "Grafikkarte",
+      "Graphics card"
+    ],
+    "cooler": [
+      "CPU-Kühler",
+      "CPU cooler"
+    ],
+    "lid": [
+      "Deckel & Scharnier",
+      "Lid & hinge"
+    ],
+    "trackpad": [
+      "Trackpad",
+      "Trackpad"
+    ]
   }
 }
