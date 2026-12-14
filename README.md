@@ -21,10 +21,10 @@ Then redeploy once so the variables apply.
 ## Files
 - `content.json` - all data and texts (the admin edits this file; you can also edit it on GitHub)
 - `build.js` - builds every page into `dist/` (run `npm run build` to check locally)
-- `src/scripts/viewer.js` - the rotatable 3D device in the picker (three.js, bundled by `build.js` into `assets/viewer.js` and loaded only when the picker comes into view). Part names are in `content.json` under `parts`
-- `src/scripts/fx.js` - the background animation (circuit traces with neon pulses)
+- `src/scripts/fx.js` - the background animation (flowing lines that move with scrolling)
 - `src/styles/` - the design (`tokens.css` colours and type, `base.css`, `site.css`). `src/scripts/site.js` - the device picker and menu
-- `public/` - legal pages, admin page, favicon, share image (og.png)
+- `public/` - legal pages, admin page, favicons and app icons, share image (og.png)
+- `public/brand/` - the logo: wordmark for dark (`-light.svg`) and light (`-dark.svg`) backgrounds, and the square icon. Brand colours: graphite #16181D, chalk #F6F4EF, orange #FF5A1F. Fonts: Space Grotesk (headings), Geist (text), JetBrains Mono (numbers)
 - `api/save.js` - the save function (checks the password, validates, commits to GitHub)
 
 Keep the folder structure when uploading (drag the folders `api`, `src` and `public` into GitHub's upload page, plus the files in the root).

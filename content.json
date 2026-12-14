@@ -479,8 +479,6 @@
       "h1Faq": "Fragen zur Handy- & Laptop-Reparatur in Liechtenstein",
       "introH": "Reparatur bei dir zu Hause statt Warten im Laden",
       "townsH": "Handy & Laptop Reparatur in deiner Gemeinde",
-      "v3hint": "Ziehen zum Drehen. Wähle ein Problem, um das Teil zu sehen.",
-      "v3label": "3D-Modell deines Geräts. Es zeigt das Teil, das zum gewählten Problem passt.",
       "intro": [
         {
           "a": "Handy Reparatur vor Ort",
@@ -765,8 +763,6 @@
       "h1Faq": "Questions about phone & laptop repair in Liechtenstein",
       "introH": "Repairs at your home instead of waiting in a shop",
       "townsH": "Phone & laptop repair in your town",
-      "v3hint": "Drag to rotate. Choose a problem to see the part.",
-      "v3label": "3D model of your device. It shows the part that matches the problem you choose.",
       "intro": [
         {
           "a": "Phone repair on site",
@@ -806,79 +802,5 @@
       "quote": "Get a quote",
       "quoteMsg": "Hello, I would like a quote for: "
     }
-  },
-  "parts": {
-    "glass": [
-      "Glas & Display",
-      "Glass & screen"
-    ],
-    "screen": [
-      "Display",
-      "Screen"
-    ],
-    "battery": [
-      "Akku",
-      "Battery"
-    ],
-    "board": [
-      "Hauptplatine",
-      "Logic board"
-    ],
-    "camera": [
-      "Kamera",
-      "Camera"
-    ],
-    "port": [
-      "Ladebuchse",
-      "Charging port"
-    ],
-    "frame": [
-      "Rahmen",
-      "Frame"
-    ],
-    "back": [
-      "Rückseite",
-      "Back cover"
-    ],
-    "keyboard": [
-      "Tastatur",
-      "Keyboard"
-    ],
-    "fan": [
-      "Lüfter",
-      "Fan"
-    ],
-    "ssd": [
-      "SSD / Speicher",
-      "SSD / storage"
-    ],
-    "ram": [
-      "Arbeitsspeicher (RAM)",
-      "Memory (RAM)"
-    ],
-    "case": [
-      "Gehäuse",
-      "Case"
-    ],
-    "psu": [
-      "Netzteil",
-      "Power supply"
-    ],
-    "gpu": [
-      "Grafikkarte",
-      "Graphics card"
-    ],
-    "cooler": [
-      "CPU-Kühler",
-      "CPU cooler"
-    ],
-    "lid": [
-      "Deckel & Scharnier",
-      "Lid & hinge"
-    ],
-    "trackpad": [
-      "Trackpad",
-      "Trackpad"
-    ]
   }
 }

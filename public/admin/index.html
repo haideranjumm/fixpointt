@@ -8,29 +8,29 @@
 <style>
 :root{color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;background:#0A0E14;color:#E8EEF5;font:15px/1.5 Inter,system-ui,sans-serif}
-header{padding:16px 20px;border-bottom:1px solid #1F2B3B;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-h1{font-size:20px;margin:0;flex:1}h3{margin:0 0 10px;font-size:15px;color:#3EE6C3}
-nav{display:flex;gap:8px;padding:12px 20px;flex-wrap:wrap;border-bottom:1px solid #1F2B3B;position:sticky;top:0;background:#0A0E14;z-index:2}
-button{font:inherit;color:#E8EEF5;cursor:pointer;background:#111823;border:1px solid #2A394C;border-radius:8px;padding:9px 14px;min-height:40px}
-button:hover{border-color:#3EE6C3}
-button.on,button.pri{background:#3EE6C3;color:#04211C;border-color:#3EE6C3;font-weight:600}
+body{margin:0;background:#16181D;color:#F6F4EF;font:15px/1.5 Inter,system-ui,sans-serif}
+header{padding:16px 20px;border-bottom:1px solid #2B2E36;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+h1{font-size:20px;margin:0;flex:1}h3{margin:0 0 10px;font-size:15px;color:#FF5A1F}
+nav{display:flex;gap:8px;padding:12px 20px;flex-wrap:wrap;border-bottom:1px solid #2B2E36;position:sticky;top:0;background:#16181D;z-index:2}
+button{font:inherit;color:#F6F4EF;cursor:pointer;background:#1C1F25;border:1px solid #3D4049;border-radius:8px;padding:9px 14px;min-height:40px}
+button:hover{border-color:#FF5A1F}
+button.on,button.pri{background:#FF5A1F;color:#16181D;border-color:#FF5A1F;font-weight:600}
 button.sm{min-height:32px;padding:4px 10px;margin-top:8px;font-size:13px}
 main{max-width:1100px;margin:0 auto;padding:20px 20px 160px}
-.card{background:#111823;border:1px solid #1F2B3B;border-radius:12px;padding:16px;margin-bottom:14px}
-.sub{border-top:1px solid #1F2B3B;margin-top:12px;padding-top:12px}
+.card{background:#1C1F25;border:1px solid #2B2E36;border-radius:12px;padding:16px;margin-bottom:14px}
+.sub{border-top:1px solid #2B2E36;margin-top:12px;padding-top:12px}
 .grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
 .grid2{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-bottom:8px}
-.in{width:100%;background:#0A0E14;color:#E8EEF5;border:1px solid #2A394C;border-radius:8px;padding:10px;font:inherit}
+.in{width:100%;background:#16181D;color:#F6F4EF;border:1px solid #3D4049;border-radius:8px;padding:10px;font:inherit}
 textarea.in{min-height:64px;resize:vertical}
-small{display:block;color:#9DB0C6;margin-bottom:4px}
-p.hint{color:#9DB0C6;margin:0 0 16px}
-.bar{position:fixed;left:0;right:0;bottom:0;background:#0D131C;border-top:1px solid #1F2B3B;padding:12px 20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-.bar .in{max-width:260px}#status{flex:1;min-width:200px}.ok{color:#3EE6C3}.warn{color:#FFC857}.err{color:#FF7A7A}
+small{display:block;color:#A9A69D;margin-bottom:4px}
+p.hint{color:#A9A69D;margin:0 0 16px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#1C1F25;border-top:1px solid #2B2E36;padding:12px 20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.bar .in{max-width:260px}#status{flex:1;min-width:200px}.ok{color:#FF5A1F}.warn{color:#FFC857}.err{color:#FF7A7A}
 </style>
 </head>
 <body>
-<header><h1>FixPoint admin</h1><a href="/" style="color:#3EE6C3">View site</a></header>
+<header><h1>FixPoint admin</h1><a href="/" style="color:#FF5A1F">View site</a></header>
 <nav id="tabs"></nav>
 <main id="view"><p>Loading…</p></main>
 <div class="bar">

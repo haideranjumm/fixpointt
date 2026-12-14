@@ -2,7 +2,7 @@
 // plus assets, fonts, sitemap.xml, robots.txt, the legal pages and the admin.
 const fs = require('fs'), path = require('path');
 const p = (...a) => path.join(__dirname, ...a);
-const need = ['content.json', 'src/styles/site.css', 'src/styles/tokens.css', 'src/styles/base.css', 'src/scripts/site.js', 'src/scripts/viewer.js', 'src/scripts/fx.js', 'public/admin/index.html'];
+const need = ['content.json', 'src/styles/site.css', 'src/styles/tokens.css', 'src/styles/base.css', 'src/scripts/site.js', 'src/scripts/fx.js', 'public/admin/index.html'];
 const missing = need.filter((f) => !fs.existsSync(p(f)));
 if (missing.length) { console.error('Missing files: ' + missing.join(', ') + '. Upload them to the repository, keeping the folder names.'); process.exit(1); }
 const r = (f) => fs.readFileSync(p(f), 'utf8');
@@ -34,6 +34,15 @@ const fileFor = (url) => (url === '/' ? 'index.html' : url === '/en' ? 'en/index
 const abs = (url) => SITE + (url === '/' ? '/' : url);
 const homeUrl = (lang) => PAGES.home[lang];
 const pickUrl = (lang) => (lang === 'en' ? '/en#geraet' : '/#geraet');
+
+// The fixpoint wordmark (public/brand), inline so it is crisp and follows the text colour; the second dot is the accent.
+const WORDMARK = fs.readFileSync(p('public/brand/fixpoint-wordmark-light.svg'), 'utf8')
+  .replace(' role="img" aria-label="fixpoint"', ' class="wordmark__svg" aria-hidden="true" focusable="false"')
+  .replace(/#F6F4EF/g, 'currentColor').replace('#FF5A1F', 'var(--color-point)');
+const ICONS = `<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">`;
 
 // Share image for Google, WhatsApp, Facebook (public/og.png, 1200 x 630).
 const OG = { src: '/og.png', w: 1200, h: 630 };
@@ -91,7 +100,7 @@ function head({ lang, key, title, desc, ld = [] }) {
 <link rel="alternate" hreflang="en" href="${abs(PAGES[key].en)}">
 <link rel="alternate" hreflang="x-default" href="${abs(PAGES[key].de)}">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#120f1c">
+<meta name="theme-color" content="#16181d">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FixPoint">
 <meta property="og:locale" content="${lang === 'de' ? 'de_LI' : 'en_GB'}">
@@ -103,8 +112,8 @@ function head({ lang, key, title, desc, ld = [] }) {
 <meta property="og:image:width" content="${OG.w}">
 <meta property="og:image:height" content="${OG.h}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/fonts/geist-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+${ICONS}
+<link rel="preload" href="/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/geist-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 ${ld.map((o) => `<script type="application/ld+json">${json(o)}</script>`).join('\n')}`;
@@ -119,7 +128,7 @@ function nav(lang, key) {
   return `<a class="skip" href="#main">${esc(t.skip)}</a>
 <header class="nav">
 <div class="container nav__bar">
-<a class="wordmark" href="${homeUrl(lang)}" aria-label="FixPoint, ${esc(t.home)}">FixPoint<span aria-hidden="true">.</span></a>
+<a class="wordmark" href="${homeUrl(lang)}" aria-label="fixpoint, ${esc(t.home)}">${WORDMARK}</a>
 <nav class="nav__main" aria-label="${esc(t.fPages)}"><ul class="nav__links">${list}</ul></nav>
 ${langLink}
 <a class="btn btn--secondary btn--nav" href="${pickUrl(lang)}">${esc(t.cta)}</a>
@@ -137,7 +146,7 @@ function footer(lang) {
   return `<footer class="foot">
 <div class="container foot__grid">
 <div class="foot__brand">
-<a class="wordmark wordmark--l" href="${homeUrl(lang)}" aria-label="FixPoint, ${esc(t.home)}">FixPoint<span aria-hidden="true">.</span></a>
+<a class="wordmark wordmark--l" href="${homeUrl(lang)}" aria-label="fixpoint, ${esc(t.home)}">${WORDMARK}</a>
 <p>${esc(t.hours)}</p>
 </div>
 <div><h2 class="foot__h">${esc(t.fPages)}</h2><ul>${pages.map(([k, l]) => `<li><a href="${PAGES[k][lang]}">${esc(l)}</a></li>`).join('')}<li><a href="${pickUrl(lang)}">${esc(t.nav2)}</a></li></ul></div>
@@ -216,14 +225,6 @@ const picker = (lang) => {
 <div class="picker__head">
 <h2 id="pick-h">${esc(t.pickH)}</h2>
 <p class="lead">${esc(t.pickP)}</p>
-</div>
-<div class="picker__stage">
-<div class="v3 blueprint" data-v3>
-<div class="v3__canvas" data-v3-canvas aria-hidden="true"></div>
-<p class="v3__cap" data-v3-cap hidden></p>
-<p class="visually-hidden">${esc(t.v3label)}</p>
-<div class="v3__bar"><p class="v3__hint">${esc(t.v3hint)}</p></div>
-</div>
 <p class="picker__note">${esc(t.sumNote)}</p>
 </div>
 <div class="picker__tool" data-picker>
@@ -243,7 +244,7 @@ const picker = (lang) => {
 
 const pickerData = (lang) => {
   const t = DATA.T[lang];
-  return { L: L(lang), phone: DATA.phone, fix: DATA.fix, devices: DATA.devices, parts: DATA.parts || {}, t: { none: t.none, hi: t.hi, lD: t.lD, lB: t.lB, lM: t.lM, lF: t.lF } };
+  return { L: L(lang), phone: DATA.phone, fix: DATA.fix, devices: DATA.devices, t: { none: t.none, hi: t.hi, lD: t.lD, lB: t.lB, lM: t.lM, lF: t.lF } };
 };
 
 // ---------- JSON-LD ----------
@@ -252,7 +253,7 @@ const business = (lang) => {
   const offers = t.rows.map((x) => { const m = String(x.b).match(/CHF\s*(\d+(?:[.,]\d+)?)/i); return m ? { '@type': 'Offer', name: x.a, priceCurrency: 'CHF', price: m[1].replace(',', '.') } : null; }).filter(Boolean);
   return {
     '@context': 'https://schema.org', '@type': 'LocalBusiness', '@id': SITE + '/#business', name: 'FixPoint', url: SITE + '/',
-    description: t.dHome, telephone: '+' + num, email: 'info@fixpoint.li', image: SITE + OG.src, logo: SITE + '/favicon.svg',
+    description: t.dHome, telephone: '+' + num, email: 'info@fixpoint.li', image: SITE + OG.src, logo: SITE + '/icon-512.png',
     address: { '@type': 'PostalAddress', addressLocality: 'Eschen', addressCountry: 'LI' },
     areaServed: DATA.places.map((n) => ({ '@type': 'Place', name: placeName(n) + (isCH(n) ? ', Schweiz' : ', Liechtenstein') })),
     knowsLanguage: ['de', 'en'],
@@ -463,14 +464,16 @@ Disallow: /api/
 Sitemap: ${SITE}/sitemap.xml
 `;
 // The legal pages keep their words; only their look follows the site.
-const legal = (html) => html.replace(/<style>[\s\S]*?<\/style>/, '<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/site.css">').replace('<body>', '<body class="p-legal">');
+const legal = (html) => html.replace(/<style>[\s\S]*?<\/style>/, ICONS + '<link rel="stylesheet" href="/assets/site.css">').replace('<body>', '<body class="p-legal">');
 
 // ---------- write ----------
 const FONTS = [
-  ['geist', 'geist-latin-600-normal.woff2'],
+  ['space-grotesk', 'space-grotesk-latin-700-normal.woff2'],
+  ['space-grotesk', 'space-grotesk-latin-500-normal.woff2'],
   ['geist', 'geist-latin-400-normal.woff2'],
   ['geist', 'geist-latin-500-normal.woff2'],
-  ['geist-mono', 'geist-mono-latin-400-normal.woff2'],
+  ['jetbrains-mono', 'jetbrains-mono-latin-400-normal.woff2'],
+  ['jetbrains-mono', 'jetbrains-mono-latin-500-normal.woff2'],
 ];
 const BUILDERS = { home, svc: services, price: prices, area, faq };
 const out = (f, s) => { const full = p('dist', f); fs.mkdirSync(path.dirname(full), { recursive: true }); fs.writeFileSync(full, s); };
@@ -485,8 +488,6 @@ for (const [pkg, f] of FONTS) {
 }
 out('assets/site.css', css());
 out('assets/site.js', r('src/scripts/site.js') + '\n' + r('src/scripts/fx.js'));
-// The 3D picker: three.js bundled into one file, loaded by site.js only when the picker is near.
-require('esbuild').buildSync({ entryPoints: [p('src/scripts/viewer.js')], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: p('dist/assets/viewer.js'), legalComments: 'eof', logLevel: 'warning' });
 let count = 0;
 for (const k of Object.keys(PAGES)) for (const lang of LANGS) {
   const html = BUILDERS[k](lang);

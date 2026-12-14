@@ -55,11 +55,6 @@
     root.querySelector('[data-summary]').textContent = ready ? parts.join(', ') : t.none;
     root.querySelector('[data-wa]').href = 'https://wa.me/' + num + '?text=' + encodeURIComponent(msg);
 
-    // Tell the 3D model what is chosen.
-    var st = { dev: s.dev, brand: s.brand, model: s.model, sel: d ? d.f.filter(function (k) { return s.sel[k]; }) : [] };
-    window.__fpState = st;
-    root.dispatchEvent(new CustomEvent('fp:state', { detail: st }));
-
     if (list) {
       var again = Array.prototype.find.call(root.querySelectorAll('[data-list="' + list + '"] button'), function (b) { return b.textContent === label; });
       if (again) again.focus();
@@ -71,21 +66,4 @@
   });
   render();
 
-  // Load the 3D model only when the picker comes near the screen, and only where WebGL works.
-  var stage = document.querySelector('[data-v3]');
-  if (stage) {
-    var gl = false;
-    try { var c = document.createElement('canvas'); gl = !!(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl'))); } catch (err) { gl = false; }
-    if (!gl || !('IntersectionObserver' in window)) { stage.hidden = true; return; }
-    var io = new IntersectionObserver(function (es) {
-      if (!es[0].isIntersecting) return;
-      io.disconnect();
-      var sc = document.createElement('script');
-      sc.type = 'module';
-      sc.src = '/assets/viewer.js';
-      sc.onerror = function () { stage.hidden = true; };
-      document.head.appendChild(sc);
-    }, { rootMargin: '400px 0px' });
-    io.observe(stage);
-  }
 })();
