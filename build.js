@@ -34,7 +34,13 @@ const PAGES = {
   faq: { de: '/fragen', en: '/en/faq' },
   fk: { de: '/reparatur-feldkirch', en: '/en/repair-feldkirch' },
   bs: { de: '/reparatur-buchs-sargans', en: '/en/repair-buchs-sargans' },
+  ip: { de: '/iphone-reparatur', en: '/en/iphone-repair' },
+  lt: { de: '/laptop-reparatur', en: '/en/laptop-repair' },
+  pc: { de: '/pc-reparatur', en: '/en/pc-repair' },
 };
+// Services that have their own page (index in content.json svc); the others link to the services page.
+const SVC_PAGE = { 0: 'ip', 5: 'lt', 6: 'pc' };
+const svcHref = (lang, i) => (SVC_PAGE[i] ? PAGES[SVC_PAGE[i]][lang] : `${PAGES.svc[lang]}#svc-${i + 1}`);
 const fileFor = (url) => (url === '/' ? 'index.html' : url === '/en' ? 'en/index.html' : url.slice(1) + '.html');
 const abs = (url) => SITE + (url === '/' ? '/' : url);
 const homeUrl = (lang) => PAGES.home[lang];
@@ -155,6 +161,7 @@ function footer(lang) {
 <p>${esc(t.hours)}</p>
 </div>
 <div><h2 class="foot__h">${esc(t.fPages)}</h2><ul>${pages.map(([k, l]) => `<li><a href="${PAGES[k][lang]}">${esc(l)}</a></li>`).join('')}<li><a href="${pickUrl(lang)}">${esc(t.nav2)}</a></li><li><a href="${PAGES.fk[lang]}">${esc(t.fkName)}</a></li><li><a href="${PAGES.bs[lang]}">${esc(t.bsName)}</a></li></ul></div>
+<div><h2 class="foot__h">${esc(t.devH)}</h2><ul>${['ip', 'lt', 'pc'].map((k) => `<li><a href="${PAGES[k][lang]}">${esc(t[k + 'Name'])}</a></li>`).join('')}</ul></div>
 <div><h2 class="foot__h">${esc(t.fContact)}</h2><ul><li><a href="${TEL}">${esc(DATA.phone)}</a></li><li><a href="${WA}">WhatsApp</a></li><li><a href="mailto:info@fixpoint.li">info@fixpoint.li</a></li><li>Eschen, Liechtenstein</li></ul></div>
 <div><h2 class="foot__h">${esc(t.fLegal)}</h2><ul><li><a href="/impressum">${esc(t.imp)}</a></li><li><a href="/datenschutz">${esc(t.dp)}</a></li></ul></div>
 </div>
@@ -282,7 +289,7 @@ function home(lang) {
   Object.entries(DATA.devices).forEach(([d, x]) => Object.keys(x.b).forEach((b) => { if (!/andere|other/i.test(b) && !brands.some((y) => y[0] === b)) brands.push([b, d]); }));
   // the services list opens row by row as it scrolls through the middle of the screen
   const SVC_ICON = ['phone', 'phone', 'phone', 'phone', 'phone', 'laptop', 'pc', 'pc', 'laptop', 'laptop', 'pc'];
-  const svc = t.svc.map((x, i) => `<li class="acc"><a class="acc__head" href="${PAGES.svc[lang]}#svc-${i + 1}"><span class="acc__n">${String(i + 1).padStart(2, '0')}</span><span class="acc__t">${esc(x.a)}</span><span class="acc__arrow" aria-hidden="true">↗</span></a><div class="acc__body"><div><span class="acc__ic" aria-hidden="true">${icon(SVC_ICON[i] || 'phone', 28)}</span><p>${esc(x.b)}</p></div></div></li>`).join('');
+  const svc = t.svc.map((x, i) => `<li class="acc"><a class="acc__head" href="${svcHref(lang, i)}"><span class="acc__n">${String(i + 1).padStart(2, '0')}</span><span class="acc__t">${esc(x.a)}</span><span class="acc__arrow" aria-hidden="true">↗</span></a><div class="acc__body"><div><span class="acc__ic" aria-hidden="true">${icon(SVC_ICON[i] || 'phone', 28)}</span><p>${esc(x.b)}</p></div></div></li>`).join('');
   const li = placesIn('LI'), ch = DATA.places.filter((x) => country(x) !== 'LI');
   const body = `<section class="hero" aria-labelledby="hero-h">
 <div class="hero__bg blueprint" aria-hidden="true"></div>
@@ -355,7 +362,7 @@ function services(lang) {
 <section class="td td--laptop" aria-label="${esc(t.svcH)}">
 <div class="container">
 <div class="td__grid">
-<ol class="td__steps td__steps--plain">${t.svc.map((x, i) => `<li id="svc-${i + 1}"><h2 class="h-item">${esc(x.a)}</h2><p>${esc(x.b)}</p></li>`).join('')}</ol>
+<ol class="td__steps td__steps--plain">${t.svc.map((x, i) => `<li id="svc-${i + 1}"><h2 class="h-item">${SVC_PAGE[i] ? `<a href="${svcHref(lang, i)}">${esc(x.a)}</a>` : esc(x.a)}</h2><p>${esc(x.b)}</p></li>`).join('')}</ol>
 ${device('laptop', lang === 'de' ? 'Explosionszeichnung eines Laptops: Gehäuse, Akku, Platine mit RAM und SSD, Lüfter, Tastatur und Display.' : 'Exploded diagram of a laptop: case, battery, board with RAM and SSD, fan, keyboard and screen.')}
 </div>
 </div>
@@ -442,12 +449,13 @@ ${closeBand(lang)}`;
 
 // Local pages: one per region outside Liechtenstein, so a search for "Handy Reparatur Feldkirch"
 // or "Laptop Reparatur Buchs" finds a page about exactly that. Texts are fk* / bs* in content.json.
-const regions = (lang) => {
+const regions = (lang, withLI = false) => {
   const t = DATA.T[lang];
+  const cards = (withLI ? [['area', 'LI', t.areaLI]] : []).concat([['fk', 'AT', t.fkName], ['bs', 'CH', t.bsName]]);
   return `<section class="section section--s" aria-labelledby="reg-h">
 <div class="container">
 <h2 id="reg-h">${esc(t.locH)}</h2>
-<ul class="regs">${[['fk', 'AT'], ['bs', 'CH']].map(([k, c]) => `<li><a href="${PAGES[k][lang]}"><span class="regs__t">${esc(t[k + 'Name'])}</span><span class="regs__p">${esc(placesIn(c).map(placeName).join(' · '))}</span><span class="regs__a" aria-hidden="true">↗</span></a></li>`).join('')}</ul>
+<ul class="regs${withLI ? ' regs--3' : ''}">${cards.map(([k, c, name]) => `<li><a href="${PAGES[k][lang]}"><span class="regs__t">${esc(name)}</span><span class="regs__p">${esc(placesIn(c).map(placeName).join(' · '))}</span><span class="regs__a" aria-hidden="true">↗</span></a></li>`).join('')}</ul>
 </div>
 </section>`;
 };
@@ -456,7 +464,7 @@ function local(key, cc) {
     const t = DATA.T[lang], k = (n) => t[key + n];
     const towns = placesIn(cc);
     const travel = t.rows.filter((x) => (cc === 'AT' ? /feldkirch|vorarlberg/i : /sargans|buchs/i).test(x.a));
-    const svc = t.svc.map((x, i) => `<li><a href="${PAGES.svc[lang]}#svc-${i + 1}">${esc(x.a)}</a></li>`).join('');
+    const svc = t.svc.map((x, i) => `<li><a href="${svcHref(lang, i)}">${esc(x.a)}</a></li>`).join('');
     const body = `${banner(lang, key, k('H1'), k('P'), k('Name'))}
 
 <section class="section section--s intro" aria-labelledby="why-h">
@@ -500,6 +508,55 @@ ${closeBand(lang)}`;
       '@context': 'https://schema.org', '@type': 'Service', name: k('H1'), serviceType: lang === 'de' ? 'Handy-, Laptop- und PC-Reparatur' : 'Phone, laptop and PC repair',
       provider: { '@id': SITE + '/#business' }, url: abs(PAGES[key][lang]),
       areaServed: towns.map((n) => ({ '@type': 'Place', name: placeName(n) + ', ' + COUNTRY[cc] })),
+    };
+    const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: k('Faq').map((x) => ({ '@type': 'Question', name: x.a, acceptedAnswer: { '@type': 'Answer', text: x.b } })) };
+    return page({ lang, key, title: k('T'), desc: k('D'), ld: [crumbsLd(lang, key, k('Name')), business(lang), svcLd, faqLd], body });
+  };
+}
+
+// Device pages: "iPhone Reparatur", "Laptop Reparatur", "PC Reparatur" are among the most searched terms,
+// so each gets its own page. Texts are ip* / lt* / pc* in content.json; price rows are picked by name.
+function device_page(key, rowRe) {
+  return (lang) => {
+    const t = DATA.T[lang], k = (n) => t[key + n];
+    const rows = t.rows.filter((x) => /diagnos|hausbesuch|home visit/i.test(x.a) || rowRe.test(x.a));
+    const body = `${banner(lang, key, k('H1'), k('P'), k('Name'))}
+
+<section class="section section--s intro" aria-labelledby="why-h">
+<div class="container">
+<h2 id="why-h">${esc(k('WhyH'))}</h2>
+<ul class="intro__grid">${k('Why').map((x) => `<li><h3>${esc(x.a)}</h3><p>${esc(x.b)}</p></li>`).join('')}</ul>
+</div>
+</section>
+
+<section class="section section--s towns" aria-labelledby="list-h">
+<div class="container">
+<h2 id="list-h">${esc(k('ListH'))}</h2>
+<ul class="intro__grid towns__grid">${k('List').map((x) => `<li><h3>${esc(x.a)}</h3><p>${esc(x.b)}</p></li>`).join('')}</ul>
+</div>
+</section>
+
+<section class="section band" aria-labelledby="dprice-h">
+<div class="container rates__grid">
+<div class="rates__head"><h2 id="dprice-h">${esc(t.nav3)}</h2><a class="more" href="${PAGES.price[lang]}">${esc(t.morePrice)}</a></div>
+<table class="rate"><tbody>${priceRows(rows, lang)}</tbody></table>
+</div>
+</section>
+
+${regions(lang, true)}
+
+<section class="section section--s" aria-labelledby="dfaq-h">
+<div class="container">
+<h2 id="dfaq-h">${esc(t.nav5)}</h2>
+<dl class="qa">${k('Faq').map((x) => `<div><dt>${esc(x.a)}</dt><dd>${esc(x.b)}</dd></div>`).join('')}</dl>
+</div>
+</section>
+
+${closeBand(lang)}`;
+    const svcLd = {
+      '@context': 'https://schema.org', '@type': 'Service', name: k('Name'), serviceType: k('Name'), description: k('D'),
+      provider: { '@id': SITE + '/#business' }, url: abs(PAGES[key][lang]),
+      areaServed: DATA.places.map((n) => ({ '@type': 'Place', name: placeName(n) + ', ' + COUNTRY[country(n)] })),
     };
     const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: k('Faq').map((x) => ({ '@type': 'Question', name: x.a, acceptedAnswer: { '@type': 'Answer', text: x.b } })) };
     return page({ lang, key, title: k('T'), desc: k('D'), ld: [crumbsLd(lang, key, k('Name')), business(lang), svcLd, faqLd], body });
@@ -559,7 +616,10 @@ const FONTS = [
   ['jetbrains-mono', 'jetbrains-mono-latin-400-normal.woff2'],
   ['jetbrains-mono', 'jetbrains-mono-latin-500-normal.woff2'],
 ];
-const BUILDERS = { home, svc: services, price: prices, area, faq, fk: local('fk', 'AT'), bs: local('bs', 'CH') };
+const BUILDERS = { home, svc: services, price: prices, area, faq, fk: local('fk', 'AT'), bs: local('bs', 'CH'),
+  ip: device_page('ip', /display|akku|screen|battery|daten|data/i),
+  lt: device_page('lt', /viren|virus|windows|ssd|daten|data/i),
+  pc: device_page('pc', /viren|virus|windows|ssd|daten|data/i) };
 const out = (f, s) => { const full = p('dist', f); fs.mkdirSync(path.dirname(full), { recursive: true }); fs.writeFileSync(full, s); };
 
 fs.rmSync(p('dist'), { recursive: true, force: true });

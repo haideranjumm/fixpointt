@@ -255,7 +255,7 @@
       "heroB": "Jetzt anrufen",
       "tdP": "Scroll weiter: So sieht eine Display-Reparatur von innen aus.",
       "benH": "Hausbesuch, Abholung oder Fernhilfe",
-      "devH": "Marken und Modelle, die wir kennen",
+      "devH": "Reparatur nach Gerät",
       "devP": "Dein Modell fehlt? Frag trotzdem, wir reparieren auch andere Geräte.",
       "moreSvc": "Alle Leistungen",
       "morePrice": "Alle Preise",
@@ -610,6 +610,177 @@
           "a": "Muss ich mein Gerät zu euch bringen?",
           "b": "Nein. Wir reparieren bei dir zu Hause oder im Büro. Muss ein Teil bestellt werden, holen wir das Gerät auf Wunsch ab und bringen es repariert zurück."
         }
+      ],
+      "ipName": "iPhone Reparatur",
+      "ipT": "iPhone Reparatur Liechtenstein | Display & Akku | FixPoint",
+      "ipD": "iPhone Display- und Akku-Tausch bei dir zu Hause in Liechtenstein, Buchs SG, Sargans und Feldkirch. Alle gängigen Modelle, Angebot vorab.",
+      "ipH1": "iPhone Reparatur in Liechtenstein, bei dir zu Hause",
+      "ipP": "Gesprungenes Display, schwacher Akku, Ladebuchse oder Kamera: Wir reparieren dein iPhone bei dir zu Hause in Liechtenstein, Buchs SG, Sargans und Feldkirch. Du kennst den Preis, bevor wir anfangen.",
+      "ipWhyH": "So läuft die iPhone Reparatur",
+      "ipWhy": [
+        {
+          "a": "Modell schicken, Preis bekommen",
+          "b": "Schreib uns per WhatsApp dein iPhone-Modell, zum Beispiel iPhone 13 oder 15 Pro, und was kaputt ist. Du bekommst ein verbindliches Angebot für Teil und Arbeit."
+        },
+        {
+          "a": "Reparatur bei dir vor Ort",
+          "b": "Ist das Teil vorrätig, tauschen wir Display oder Akku direkt bei dir zu Hause oder im Büro. Muss es bestellt werden, sagen wir dir vorher, wann es da ist."
+        },
+        {
+          "a": "Testen und übergeben",
+          "b": "Nach der Reparatur testen wir Display, Touch, Kamera und Laden gemeinsam mit dir. Du bekommst eine Quittung."
+        }
+      ],
+      "ipListH": "Häufige iPhone Reparaturen",
+      "ipList": [
+        {
+          "a": "iPhone Display tauschen",
+          "b": "Bei gesprungenem Glas, Streifen, Flecken oder schwarzem Bildschirm ersetzen wir das Display."
+        },
+        {
+          "a": "iPhone Akku tauschen",
+          "b": "Zeigt der Batteriezustand einen niedrigen Wert oder schaltet sich das iPhone bei Kälte oder 20 % aus, bringt ein neuer Akku die Laufzeit zurück."
+        },
+        {
+          "a": "Ladebuchse",
+          "b": "Lädt das iPhone nur noch im richtigen Winkel, reicht oft eine gründliche Reinigung. Sonst tauschen wir die Ladebuchse."
+        },
+        {
+          "a": "Kamera",
+          "b": "Unscharfe oder gesprungene Kamera: Wir sagen dir vorab, was möglich ist und was es kostet."
+        },
+        {
+          "a": "Wasserschaden",
+          "b": "iPhone nass geworden? Ausschalten, nicht laden, sofort melden. Je früher wir es öffnen und trocknen, desto besser."
+        }
+      ],
+      "ipFaq": [
+        {
+          "a": "Was kostet eine iPhone Display Reparatur?",
+          "b": "Das hängt vom Modell und vom Display ab, neuere iPhones und Pro-Modelle kosten mehr. Schick uns dein Modell per WhatsApp, dann bekommst du ein verbindliches Angebot vorab."
+        },
+        {
+          "a": "Was passiert mit meiner Apple-Garantie?",
+          "b": "Das Öffnen eines Geräts kann die Herstellergarantie beenden. Ist dein iPhone noch in der Garantie oder mit AppleCare versichert, sagen wir dir das vorher, damit du entscheiden kannst."
+        },
+        {
+          "a": "Gehen meine Daten verloren?",
+          "b": "Bei einem Display- oder Akku-Tausch bleiben deine Daten auf dem iPhone. Ein aktuelles Backup in iCloud ist trotzdem immer eine gute Idee."
+        }
+      ],
+      "ltName": "Laptop Reparatur",
+      "ltT": "Laptop Reparatur Liechtenstein | MacBook & Windows | FixPoint",
+      "ltD": "Laptop- und MacBook-Reparatur bei dir zu Hause in Liechtenstein, Buchs SG, Sargans und Feldkirch: Display, Akku, langsam, heiss, Viren.",
+      "ltH1": "Laptop Reparatur in Liechtenstein, bei dir zu Hause",
+      "ltP": "Display, Tastatur, Akku, ein lauter Lüfter oder ein Laptop, der ewig startet: Wir reparieren MacBooks und Windows-Laptops bei dir zu Hause in Liechtenstein, Buchs SG, Sargans und Feldkirch.",
+      "ltWhyH": "So läuft die Laptop Reparatur",
+      "ltWhy": [
+        {
+          "a": "Problem beschreiben",
+          "b": "Schreib uns per WhatsApp Marke, Modell und was nicht geht. Ein Foto der Fehlermeldung hilft. Du bekommst eine erste Einschätzung."
+        },
+        {
+          "a": "Diagnose und Angebot",
+          "b": "Wir prüfen den Laptop bei dir oder nehmen ihn mit. Danach nennen wir dir einen verbindlichen Preis und reparieren erst nach deiner Zustimmung."
+        },
+        {
+          "a": "Reparatur und Übergabe",
+          "b": "Software-Probleme lösen wir oft direkt vor Ort. Teile wie Display, Akku oder SSD bestellen wir und bauen sie ein, sobald sie da sind."
+        }
+      ],
+      "ltListH": "Häufige Laptop Reparaturen",
+      "ltList": [
+        {
+          "a": "Laptop langsam",
+          "b": "Bereinigung, Neuinstallation von Windows oder macOS und ein SSD- oder RAM-Upgrade machen ältere Laptops wieder schnell."
+        },
+        {
+          "a": "Laptop heiss oder laut",
+          "b": "Wir reinigen den Lüfter und erneuern die Wärmeleitpaste, damit er wieder kühl und leise läuft."
+        },
+        {
+          "a": "Display, Tastatur, Akku, Scharnier",
+          "b": "Wir tauschen defekte Teile bei MacBook, Lenovo ThinkPad, HP, Dell, Asus und Acer."
+        },
+        {
+          "a": "Viren und Pop-ups",
+          "b": "Schadsoftware entfernen, den Browser aufräumen und die Sicherheit richtig einrichten."
+        },
+        {
+          "a": "Daten retten",
+          "b": "Startet der Laptop nicht mehr, retten wir Fotos und Dateien und übertragen sie aufs neue Gerät."
+        }
+      ],
+      "ltFaq": [
+        {
+          "a": "Repariert ihr auch MacBooks?",
+          "b": "Ja: MacBook Air und MacBook Pro ebenso wie Windows-Laptops von Lenovo, HP, Dell, Asus und Acer."
+        },
+        {
+          "a": "Lohnt sich die Reparatur bei einem alten Laptop?",
+          "b": "Oft ja: Mit einer SSD und einer sauberen Neuinstallation arbeitet ein älterer Laptop wieder flüssig, für viel weniger Geld als ein neuer. Lohnt es sich nicht, sagen wir dir das nach der Diagnose."
+        },
+        {
+          "a": "Und wenn er sich nicht reparieren lässt?",
+          "b": "Dann zahlst du nur die Diagnose, keine Reparatur. Wir versuchen dann, deine Daten zu retten."
+        }
+      ],
+      "pcName": "PC & Computer Reparatur",
+      "pcT": "PC & Computer Reparatur Liechtenstein | Hausbesuch | FixPoint",
+      "pcD": "PC- und Computer-Reparatur bei dir zu Hause in Liechtenstein, Buchs SG, Sargans und Feldkirch: langsam, Viren, Upgrades, WLAN, Drucker.",
+      "pcH1": "PC & Computer Reparatur in Liechtenstein, bei dir zu Hause",
+      "pcP": "Der Computer ist langsam, startet nicht oder hat Viren, oder WLAN und Drucker streiken: Wir kommen zu dir nach Hause oder ins Büro in Liechtenstein, Buchs SG, Sargans und Feldkirch.",
+      "pcWhyH": "Computerhilfe vor Ort",
+      "pcWhy": [
+        {
+          "a": "Wir kommen zu dir",
+          "b": "Einen Desktop-PC trägt niemand gern herum. Wir reparieren und richten ihn dort ein, wo er steht, zu Hause oder im Büro."
+        },
+        {
+          "a": "Verständlich erklärt",
+          "b": "Ob Familien-PC, Büro-Rechner oder Gaming-PC: Wir erklären, was wir machen, und zeigen dir auf Wunsch, worauf du künftig achten solltest."
+        },
+        {
+          "a": "Preis vor Beginn",
+          "b": "Schick uns per WhatsApp eine kurze Beschreibung. Du bekommst ein verbindliches Angebot, bevor wir anfangen. Die Diagnose wird bei einer Reparatur angerechnet."
+        }
+      ],
+      "pcListH": "Häufige Computer-Probleme",
+      "pcList": [
+        {
+          "a": "PC langsam",
+          "b": "Bereinigung, Windows-Neuinstallation sowie SSD- und RAM-Upgrade, damit der Computer wieder schnell startet und arbeitet."
+        },
+        {
+          "a": "Viren und Malware",
+          "b": "Schadsoftware, Pop-ups und gefälschte Warnungen entfernen und den Schutz richtig einrichten."
+        },
+        {
+          "a": "Gaming-PC",
+          "b": "Aufrüsten, Lüfter reinigen, Treiber und Temperaturen prüfen, wenn Spiele ruckeln oder der PC abstürzt."
+        },
+        {
+          "a": "WLAN, Drucker und E-Mail",
+          "b": "Netzwerk, Drucker und Konten einrichten, damit alles zuverlässig zusammenspielt."
+        },
+        {
+          "a": "Datenrettung und Backup",
+          "b": "Dateien von einem PC retten, der nicht mehr startet, und ein automatisches Backup einrichten."
+        }
+      ],
+      "pcFaq": [
+        {
+          "a": "Repariert ihr auch Gaming-PCs und iMacs?",
+          "b": "Ja: Desktop- und Gaming-PCs, Mini-PCs sowie iMac und Mac mini."
+        },
+        {
+          "a": "Kommt ihr auch ins Büro?",
+          "b": "Ja. Wir kommen ins Büro, reparieren Laptops und PCs und helfen bei WLAN, Druckern und E-Mail-Konten."
+        },
+        {
+          "a": "Sind meine Daten sicher?",
+          "b": "Wir schauen nur auf deine Dateien, wenn es für die Reparatur nötig ist, und nur mit deiner Zustimmung."
+        }
       ]
     },
     "en": {
@@ -627,7 +798,7 @@
       "heroB": "Call now",
       "tdP": "Keep scrolling to see what a screen repair looks like inside.",
       "benH": "Home visit, pickup or remote help",
-      "devH": "Brands and models we know",
+      "devH": "Repair by device",
       "devP": "Your model is missing? Ask anyway, we repair other devices too.",
       "moreSvc": "All services",
       "morePrice": "All prices",
@@ -981,6 +1152,177 @@
         {
           "a": "Do I have to bring my device to you?",
           "b": "No. We repair at your home or office. If a part has to be ordered, we can pick the device up and bring it back repaired."
+        }
+      ],
+      "ipName": "iPhone Repair",
+      "ipT": "iPhone Repair Liechtenstein | Screen & Battery | FixPoint",
+      "ipD": "iPhone screen and battery replacement at your home in Liechtenstein, Buchs SG, Sargans and Feldkirch. All common models, quote up front.",
+      "ipH1": "iPhone repair in Liechtenstein, at your home",
+      "ipP": "Cracked screen, weak battery, charging port or camera: we repair your iPhone at your home in Liechtenstein, Buchs SG, Sargans and Feldkirch. You know the price before we start.",
+      "ipWhyH": "How iPhone repair works",
+      "ipWhy": [
+        {
+          "a": "Send your model, get a price",
+          "b": "Send us your iPhone model on WhatsApp, for example iPhone 13 or 15 Pro, and what is broken. You get a firm quote for part and labour."
+        },
+        {
+          "a": "Repair on site",
+          "b": "If the part is in stock, we replace the screen or battery right at your home or office. If it has to be ordered, we tell you when it will arrive."
+        },
+        {
+          "a": "Test and hand over",
+          "b": "After the repair we test the screen, touch, camera and charging together with you. You get a receipt."
+        }
+      ],
+      "ipListH": "Common iPhone repairs",
+      "ipList": [
+        {
+          "a": "iPhone screen replacement",
+          "b": "For cracked glass, lines, spots or a black screen we replace the display."
+        },
+        {
+          "a": "iPhone battery replacement",
+          "b": "If Battery Health is low or the iPhone shuts down in the cold or at 20 %, a new battery brings the battery life back."
+        },
+        {
+          "a": "Charging port",
+          "b": "If it only charges at the right angle, a thorough cleaning is often enough. Otherwise we replace the charging port."
+        },
+        {
+          "a": "Camera",
+          "b": "Blurry or cracked camera: we tell you up front what is possible and what it costs."
+        },
+        {
+          "a": "Water damage",
+          "b": "iPhone got wet? Switch it off, do not charge it, contact us right away. The sooner we open and dry it, the better."
+        }
+      ],
+      "ipFaq": [
+        {
+          "a": "How much does an iPhone screen repair cost?",
+          "b": "It depends on the model and the screen; newer iPhones and Pro models cost more. Send us your model on WhatsApp and you get a firm quote up front."
+        },
+        {
+          "a": "What about my Apple warranty?",
+          "b": "Opening a device can end the manufacturer's warranty. If your iPhone is still under warranty or covered by AppleCare, we tell you first so you can decide."
+        },
+        {
+          "a": "Will I lose my data?",
+          "b": "A screen or battery replacement keeps your data on the iPhone. A recent iCloud backup is still always a good idea."
+        }
+      ],
+      "ltName": "Laptop Repair",
+      "ltT": "Laptop Repair Liechtenstein | MacBook & Windows | FixPoint",
+      "ltD": "Laptop and MacBook repair at your home in Liechtenstein, Buchs SG, Sargans and Feldkirch: screen, battery, slow, hot, viruses.",
+      "ltH1": "Laptop repair in Liechtenstein, at your home",
+      "ltP": "Screen, keyboard, battery, a loud fan or a laptop that takes ages to start: we repair MacBooks and Windows laptops at your home in Liechtenstein, Buchs SG, Sargans and Feldkirch.",
+      "ltWhyH": "How laptop repair works",
+      "ltWhy": [
+        {
+          "a": "Describe the problem",
+          "b": "Send us the brand, model and what is not working on WhatsApp. A photo of the error message helps. You get a first assessment."
+        },
+        {
+          "a": "Diagnosis and quote",
+          "b": "We check the laptop at your place or take it with us. Then we give you a firm price and only repair once you agree."
+        },
+        {
+          "a": "Repair and hand-over",
+          "b": "We often solve software problems on site. Parts like a screen, battery or SSD we order and fit as soon as they arrive."
+        }
+      ],
+      "ltListH": "Common laptop repairs",
+      "ltList": [
+        {
+          "a": "Slow laptop",
+          "b": "A clean-up, a fresh install of Windows or macOS and an SSD or RAM upgrade make older laptops fast again."
+        },
+        {
+          "a": "Hot or loud laptop",
+          "b": "We clean the fan and renew the thermal paste so it runs cool and quiet again."
+        },
+        {
+          "a": "Screen, keyboard, battery, hinge",
+          "b": "We replace faulty parts on MacBook, Lenovo ThinkPad, HP, Dell, Asus and Acer."
+        },
+        {
+          "a": "Viruses and pop-ups",
+          "b": "Remove malware, clean up the browser and set up security properly."
+        },
+        {
+          "a": "Data recovery",
+          "b": "If the laptop no longer starts, we recover photos and files and move them to your new device."
+        }
+      ],
+      "ltFaq": [
+        {
+          "a": "Do you repair MacBooks?",
+          "b": "Yes: MacBook Air and MacBook Pro, as well as Windows laptops from Lenovo, HP, Dell, Asus and Acer."
+        },
+        {
+          "a": "Is it worth repairing an old laptop?",
+          "b": "Often yes: with an SSD and a clean install, an older laptop runs smoothly again for much less than a new one. If it is not worth it, we tell you after the diagnosis."
+        },
+        {
+          "a": "And if it cannot be repaired?",
+          "b": "Then you only pay for the diagnosis, not a repair. We then try to recover your data."
+        }
+      ],
+      "pcName": "PC & Computer Repair",
+      "pcT": "PC & Computer Repair Liechtenstein | Home Visits | FixPoint",
+      "pcD": "PC and computer repair at your home in Liechtenstein, Buchs SG, Sargans and Feldkirch: slow, viruses, upgrades, Wi-Fi, printers.",
+      "pcH1": "PC & computer repair in Liechtenstein, at your home",
+      "pcP": "Your computer is slow, will not start or has viruses, or the Wi-Fi and printer will not work: we come to your home or office in Liechtenstein, Buchs SG, Sargans and Feldkirch.",
+      "pcWhyH": "Computer help on site",
+      "pcWhy": [
+        {
+          "a": "We come to you",
+          "b": "Nobody likes carrying a desktop PC around. We repair and set it up where it stands, at home or in the office."
+        },
+        {
+          "a": "Explained clearly",
+          "b": "Family PC, office computer or gaming PC: we explain what we do and, if you like, show you what to watch out for in future."
+        },
+        {
+          "a": "Price before we start",
+          "b": "Send us a short description on WhatsApp. You get a firm quote before we start. The diagnosis is credited if you go ahead with the repair."
+        }
+      ],
+      "pcListH": "Common computer problems",
+      "pcList": [
+        {
+          "a": "Slow PC",
+          "b": "Clean-up, Windows reinstall and SSD and RAM upgrades so your computer starts and works quickly again."
+        },
+        {
+          "a": "Viruses and malware",
+          "b": "Remove malware, pop-ups and fake warnings and set up protection properly."
+        },
+        {
+          "a": "Gaming PC",
+          "b": "Upgrades, fan cleaning, checking drivers and temperatures when games stutter or the PC crashes."
+        },
+        {
+          "a": "Wi-Fi, printers and email",
+          "b": "Set up the network, printers and accounts so everything works together reliably."
+        },
+        {
+          "a": "Data recovery and backup",
+          "b": "Recover files from a PC that no longer starts and set up an automatic backup."
+        }
+      ],
+      "pcFaq": [
+        {
+          "a": "Do you repair gaming PCs and iMacs?",
+          "b": "Yes: desktop and gaming PCs, mini PCs, and iMac and Mac mini."
+        },
+        {
+          "a": "Do you come to offices?",
+          "b": "Yes. We come to your office, repair laptops and PCs and help with Wi-Fi, printers and email accounts."
+        },
+        {
+          "a": "Is my data safe?",
+          "b": "We only look at your files when the repair needs it, and only with your consent."
         }
       ]
     }

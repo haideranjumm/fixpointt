@@ -34,3 +34,5 @@ Keep the folder structure when uploading (drag the folders `api`, `src` and `pub
 Places in `content.json` (and /admin, Areas) carry a country tag: no tag means Liechtenstein, `(CH)` Switzerland, `(AT)` Austria, for example `Sargans (CH)` or `Feldkirch (AT)`. The service area page lists them by country, and Google's business data names the country.
 
 There are two local pages for searches outside Liechtenstein: `/reparatur-feldkirch` (Feldkirch and Vorarlberg) and `/reparatur-buchs-sargans` (Buchs SG and Sargans), each with an English version. Their texts are the `fk*` and `bs*` fields in /admin, All texts. Their town lists come from the places with `(AT)` or `(CH)`, and their travel price from the price row that names Feldkirch/Vorarlberg or Sargans/Buchs.
+
+There are also three device pages for searches like "iPhone Reparatur Liechtenstein": `/iphone-reparatur`, `/laptop-reparatur` and `/pc-reparatur`, each with an English version. Their texts are the `ip*`, `lt*` and `pc*` fields in /admin, All texts. The first, sixth and seventh services on the home and services pages link to them.

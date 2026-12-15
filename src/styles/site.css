@@ -279,7 +279,7 @@ a:not([class]):hover, .more:hover { text-decoration-color: var(--color-accent); 
 
 /* ---------- footer: index columns ---------- */
 .foot { padding-block: var(--space-3xl) var(--space-xl); }
-.foot__grid { display: grid; grid-template-columns: minmax(0, 6fr) repeat(3, minmax(0, 2fr)); gap: var(--gap-columns); }
+.foot__grid { display: grid; grid-template-columns: minmax(0, 4fr) repeat(4, minmax(0, 2fr)); gap: var(--gap-columns); }
 .foot__brand p { margin-top: var(--space-md); max-width: 46ch; }
 .foot__h { font-family: var(--font-body); font-size: var(--text-sm); font-weight: 400; letter-spacing: 0; color: var(--color-muted); margin-bottom: var(--space-md); }
 .foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-xs); color: var(--color-ink-2); }
@@ -427,3 +427,6 @@ a:not([class]):hover, .more:hover { text-decoration-color: var(--color-accent); 
 }
 .run + .foot__base { margin-top: 0; }
 .where > .where__list { max-width: 40rem; }
+.regs--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 60rem) { .regs--3 { grid-template-columns: minmax(0, 1fr); } }
+.td__steps .h-item a { color: inherit; text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: 0.2em; }
