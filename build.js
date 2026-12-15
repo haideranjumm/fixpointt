@@ -67,6 +67,7 @@ const ICON = {
   call: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>',
   chat: '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',
   menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
+  chevron: '<path d="m6 9 6 6 6-6"/>',
 };
 const icon = (k, size = 24) => `<svg class="icon" aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>`;
 
@@ -134,18 +135,29 @@ function nav(lang, key) {
   const t = DATA.T[lang];
   const other = lang === 'de' ? 'en' : 'de';
   const links = [['svc', t.nav1], ['price', t.nav3], ['area', t.nav4], ['faq', t.nav5]];
-  const list = links.map(([k, label]) => `<li><a href="${PAGES[k][lang]}"${k === key ? ' aria-current="page"' : ''}>${esc(label)}</a></li>`).join('');
+  const cur = (k) => (k === key ? ' aria-current="page"' : '');
+  const list = links.map(([k, label]) => `<li><a href="${PAGES[k][lang]}"${cur(k)}>${esc(label)}</a></li>`).join('');
+  // desktop: hovering or tabbing onto "Services" opens a panel with the device pages and every service
+  const dev = ['ip', 'lt', 'pc'].map((k) => `<li><a href="${PAGES[k][lang]}"${cur(k)}>${esc(t[k + 'Name'])}</a></li>`).join('');
+  const svcs = t.svc.map((x, i) => `<li><a href="${svcHref(lang, i)}">${esc(x.a)}</a></li>`).join('');
+  const drop = `<div class="drop"><div class="drop__panel">
+<div class="drop__col"><p class="drop__h">${esc(t.devH)}</p><ul class="drop__dev">${dev}</ul></div>
+<div class="drop__col"><p class="drop__h">${esc(t.nav1)}</p><ul class="drop__svc">${svcs}</ul></div>
+</div></div>`;
+  const deskList = links.map(([k, label]) => (k === 'svc'
+    ? `<li class="nav__has-drop"><a href="${PAGES[k][lang]}"${cur(k)}>${esc(label)}<span class="nav__caret" aria-hidden="true">${icon('chevron', 14)}</span></a>${drop}</li>`
+    : `<li><a href="${PAGES[k][lang]}"${cur(k)}>${esc(label)}</a></li>`)).join('');
   const langLink = `<a class="nav__lang" href="${PAGES[key][other]}" hreflang="${other}" lang="${other}" title="${other === 'en' ? 'English' : 'Deutsch'}">${other.toUpperCase()}</a>`;
   return `<a class="skip" href="#main">${esc(t.skip)}</a>
 <header class="nav">
 <div class="container nav__bar">
 <a class="wordmark" href="${homeUrl(lang)}" aria-label="fixpoint, ${esc(t.home)}">${WORDMARK}</a>
-<nav class="nav__main" aria-label="${esc(t.fPages)}"><ul class="nav__links">${list}</ul></nav>
+<nav class="nav__main" aria-label="${esc(t.fPages)}"><ul class="nav__links">${deskList}</ul></nav>
 ${langLink}
 <a class="btn btn--secondary btn--nav" href="${pickUrl(lang)}">${esc(t.cta)}</a>
 <details class="menu">
 <summary class="menu__btn">${icon('menu', 20)}<span>${esc(t.menu)}</span></summary>
-<nav class="menu__panel" aria-label="${esc(t.menu)}"><ul>${list}<li><a href="${pickUrl(lang)}">${esc(t.cta)}</a></li></ul></nav>
+<nav class="menu__panel" aria-label="${esc(t.menu)}"><ul>${list}${dev}<li><a href="${pickUrl(lang)}">${esc(t.cta)}</a></li></ul></nav>
 </details>
 </div>
 </header>`;

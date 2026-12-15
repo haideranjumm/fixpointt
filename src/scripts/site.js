@@ -67,3 +67,17 @@
   render();
 
 })();
+
+/* services dropdown in the nav: Escape closes it while the pointer or focus is still on it */
+(function () {
+  var d = document.querySelector('.nav__has-drop');
+  if (!d) return;
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape' || !(d.matches(':hover') || d.contains(document.activeElement))) return;
+    d.classList.add('is-shut');
+    if (d.contains(document.activeElement)) d.querySelector('a').focus();
+  });
+  function open() { d.classList.remove('is-shut'); }
+  d.addEventListener('mouseleave', open);
+  d.addEventListener('focusout', function (e) { if (!d.contains(e.relatedTarget)) open(); });
+})();
