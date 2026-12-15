@@ -14,6 +14,7 @@
     "Ruggell",
     "Sargans (CH)",
     "Buchs SG (CH)",
+    "Trübbach (CH)",
     "Feldkirch (AT)",
     "Frastanz (AT)",
     "Rankweil (AT)",
@@ -388,7 +389,7 @@
           "b": "kostenlos"
         },
         {
-          "a": "Anfahrt Sargans / Buchs SG",
+          "a": "Anfahrt Sargans / Buchs SG / Trübbach",
           "b": "CHF 25"
         },
         {
@@ -463,7 +464,7 @@
         },
         {
           "a": "Kommt ihr auch nach Sargans und Buchs?",
-          "b": "Ja. Neben ganz Liechtenstein reparieren wir auch in Sargans und Buchs SG vor Ort, für eine kleine Anfahrtspauschale."
+          "b": "Ja. Neben ganz Liechtenstein reparieren wir auch in Sargans, Buchs SG und Trübbach vor Ort, für eine kleine Anfahrtspauschale."
         },
         {
           "a": "Kommt ihr auch nach Feldkirch und Vorarlberg?",
@@ -520,8 +521,8 @@
           "b": "Auch im Oberland und am Berg reparieren wir vor Ort: Akku- und Display-Tausch, Datenübertragung aufs neue Handy oder WLAN-Probleme im ganzen Haus."
         },
         {
-          "a": "Sargans",
-          "b": "In Sargans kommen wir für eine kleine Anfahrtspauschale zu dir nach Hause. Du sparst dir den Weg in die Stadt und hast dein Handy oder deinen Laptop schnell wieder."
+          "a": "Sargans & Trübbach",
+          "b": "In Sargans und Trübbach kommen wir für eine kleine Anfahrtspauschale zu dir nach Hause. Trübbach liegt gleich gegenüber von Balzers, Sargans ein paar Minuten weiter. Du sparst dir den Weg und hast dein Gerät schnell wieder."
         },
         {
           "a": "Buchs SG",
@@ -577,9 +578,9 @@
       ],
       "bsName": "Buchs SG & Sargans",
       "bsT": "Handy & Laptop Reparatur Buchs SG & Sargans | FixPoint",
-      "bsD": "Handy-, Laptop- und PC-Reparatur bei dir zu Hause in Buchs SG und Sargans. Display, Akku, Viren, Datenrettung. Kleine Anfahrtspauschale, Angebot vorab.",
+      "bsD": "Handy-, Laptop- und PC-Reparatur bei dir zu Hause in Buchs SG, Sargans und Trübbach. Display, Akku, Viren, Daten. Anfahrtspauschale, Angebot vorab.",
       "bsH1": "Handy & Laptop Reparatur in Buchs SG und Sargans",
-      "bsP": "Display, Akku, Ladebuchse, langsamer Laptop oder Viren: Wir kommen aus Liechtenstein zu dir nach Buchs SG und Sargans und reparieren bei dir zu Hause oder im Büro.",
+      "bsP": "Display, Akku, Ladebuchse, langsamer Laptop oder Viren: Wir kommen aus Liechtenstein zu dir nach Buchs SG, Sargans und Trübbach und reparieren bei dir zu Hause oder im Büro.",
       "bsWhyH": "Reparatur mit Hausbesuch in Buchs und Sargans",
       "bsWhy": [
         {
@@ -760,7 +761,7 @@
           "b": "free"
         },
         {
-          "a": "Travel to Sargans / Buchs SG",
+          "a": "Travel to Sargans / Buchs SG / Trübbach",
           "b": "CHF 25"
         },
         {
@@ -835,7 +836,7 @@
         },
         {
           "a": "Do you also come to Sargans and Buchs?",
-          "b": "Yes. Besides all of Liechtenstein, we also repair on site in Sargans and Buchs SG, for a small travel fee."
+          "b": "Yes. Besides all of Liechtenstein, we also repair on site in Sargans, Buchs SG and Trübbach, for a small travel fee."
         },
         {
           "a": "Do you also come to Feldkirch and Vorarlberg?",
@@ -892,8 +893,8 @@
           "b": "We also repair on site in the Oberland and up the mountain: battery and screen swaps, moving data to a new phone, or Wi-Fi problems around the house."
         },
         {
-          "a": "Sargans",
-          "b": "In Sargans we come to your home for a small travel fee. You skip the trip into town and get your phone or laptop back quickly."
+          "a": "Sargans & Trübbach",
+          "b": "In Sargans and Trübbach we come to your home for a small travel fee. Trübbach is right across from Balzers, Sargans a few minutes further. You save the trip and get your device back quickly."
         },
         {
           "a": "Buchs SG",
@@ -949,9 +950,9 @@
       ],
       "bsName": "Buchs SG & Sargans",
       "bsT": "Phone & Laptop Repair Buchs SG & Sargans | FixPoint",
-      "bsD": "Phone, laptop and PC repair at your home in Buchs SG and Sargans. Screens, batteries, viruses, data recovery. Small travel fee, quote up front.",
+      "bsD": "Phone, laptop and PC repair at your home in Buchs SG, Sargans and Trübbach. Screens, batteries, viruses, data. Small travel fee, quote up front.",
       "bsH1": "Phone & laptop repair in Buchs SG and Sargans",
-      "bsP": "Screen, battery, charging port, slow laptop or viruses: we come from Liechtenstein to your home or office in Buchs SG and Sargans and repair it there.",
+      "bsP": "Screen, battery, charging port, slow laptop or viruses: we come from Liechtenstein to your home or office in Buchs SG, Sargans and Trübbach and repair it there.",
       "bsWhyH": "Home repairs in Buchs and Sargans",
       "bsWhy": [
         {
