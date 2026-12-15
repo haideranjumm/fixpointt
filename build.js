@@ -290,7 +290,6 @@ ${lead.length ? `<dl class="readouts">${lead.map((x) => `<div><dt>${esc(x.a)}</d
 <div class="container">
 <h2 id="intro-h">${esc(t.introH)}</h2>
 <ul class="intro__grid">${t.intro.map((x) => `<li><h3>${esc(x.a)}</h3><p>${esc(x.b)}</p></li>`).join('')}</ul>
-${photos(lang, ['phone-board-repair', 'vaduz-castle'])}
 </div>
 </section>
 
@@ -333,25 +332,10 @@ ${closeBand(lang)}`;
   return page({ lang, key: 'home', title: t.tHome, desc: t.dHome, ld: [business(lang), { '@context': 'https://schema.org', '@type': 'WebSite', name: 'FixPoint', url: SITE + '/', inLanguage: lang }], body, data: pickerData(lang) });
 }
 
-// Photos (public/img): public domain (CC0 / Public Domain Mark) via Openverse, so no credit line is needed.
-// Each is cropped to 4:3, toned to the brand, and served as WebP in two widths. Sources are listed in README.md.
-const PHOTOS = {
-  'vaduz-castle': { de: 'Schloss Vaduz vor den verschneiten Bergen in Liechtenstein', en: 'Vaduz Castle against snowy mountains in Liechtenstein', cde: 'Vaduz, Liechtenstein', cen: 'Vaduz, Liechtenstein' },
-  'balzers': { de: 'Balzers mit Burg Gutenberg im Liechtensteiner Rheintal', en: 'Balzers and Gutenberg Castle in the Liechtenstein Rhine valley', cde: 'Balzers, Liechtenstein', cen: 'Balzers, Liechtenstein' },
-  'laptop-repair': { de: 'Geöffneter Laptop bei der Reparatur: Platine, RAM, Kühler und Lüfter', en: 'Opened laptop during repair: board, RAM, heat pipe and fan', cde: 'Laptop-Reparatur: Lüfter reinigen, RAM und SSD', cen: 'Laptop repair: fan cleaning, RAM and SSD' },
-  'phone-board-repair': { de: 'Handy-Reparatur: Messung an der Platine eines Handys mit dem Multimeter', en: 'Phone repair: testing a phone board with a multimeter', cde: 'Handy-Reparatur: Fehlersuche an der Platine', cen: 'Phone repair: finding the fault on the board' },
-};
-const photos = (lang, names) => `<div class="photos">${names.map((n) => {
-  const x = PHOTOS[n];
-  return `<figure class="photo"><img src="/img/${n}-960.webp" srcset="/img/${n}-640.webp 640w, /img/${n}-960.webp 960w" sizes="(max-width: 40rem) 100vw, 50vw" width="960" height="720" alt="${esc(x[lang])}" loading="lazy" decoding="async"><figcaption>${esc(lang === 'de' ? x.cde : x.cen)}</figcaption></figure>`;
-}).join('')}</div>`;
-
 function services(lang) {
   const t = DATA.T[lang], l = L(lang);
   const devs = Object.values(DATA.devices).map((d) => `<div class="devs__col"><h3>${esc(d.l[l])}</h3><dl>${Object.entries(d.b).map(([b, ms]) => `<div><dt>${esc(b)}</dt>${ms.length ? `<dd>${ms.map((m) => esc(l ? m.replace('Serie', 'series') : m)).join(', ')}</dd>` : ''}</div>`).join('')}</dl></div>`).join('');
   const body = `${banner(lang, 'svc', t.h1Svc, t.sub, t.nav1)}
-
-<section class="section section--s" aria-label="${esc(lang === 'de' ? 'Fotos' : 'Photos')}"><div class="container">${photos(lang, ['phone-board-repair', 'laptop-repair'])}</div></section>
 
 <section class="td td--laptop" aria-label="${esc(t.svcH)}">
 <div class="container">
@@ -424,7 +408,6 @@ ${ch.length ? `<div><h2 class="h-item">${esc(t.areaCH)}</h2><ul class="where__li
 <div class="container">
 <h2 id="towns-h">${esc(t.townsH)}</h2>
 <ul class="intro__grid towns__grid">${t.towns.map((x) => `<li><h3>${esc(x.a)}</h3><p>${esc(x.b)}</p></li>`).join('')}</ul>
-${photos(lang, ['vaduz-castle', 'balzers'])}
 </div>
 </section>
 

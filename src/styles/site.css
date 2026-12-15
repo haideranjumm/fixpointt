@@ -181,14 +181,6 @@ a:not([class]):hover, .more:hover { text-decoration-color: var(--color-accent); 
 
 /* ---------- intro and towns: keyword text in three columns ---------- */
 .intro h2, .towns h2 { margin-bottom: var(--space-2xl); }
-/* photos: two side by side, one per row on phones */
-.photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-columns); margin-top: var(--space-2xl); }
-.section--s > .container > .photos:first-child { margin-top: 0; }
-.photo { margin: 0; }
-.photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius-card); border: var(--rule-hair) solid var(--color-rule-2); background: var(--color-paper-2); }
-.photo figcaption { margin-top: var(--space-sm); font-family: var(--font-outlier); font-size: 0.8125rem; letter-spacing: 0.02em; color: var(--color-muted); }
-.photo figcaption::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 0.6em; border-radius: 50%; background: var(--color-accent); vertical-align: 0.1em; }
-@media (max-width: 40rem) { .photos { grid-template-columns: minmax(0, 1fr); } }
 .intro__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-xl) var(--gap-columns); }
 .intro__grid li { padding-top: var(--space-lg); border-top: var(--rule-hair) solid var(--color-rule-2); }
 .intro__grid h3 { margin-bottom: var(--space-sm); }
