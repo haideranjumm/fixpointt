@@ -2,7 +2,7 @@
 // plus assets, fonts, sitemap.xml, robots.txt, the legal pages and the admin.
 const fs = require('fs'), path = require('path');
 const p = (...a) => path.join(__dirname, ...a);
-const need = ['content.json', 'src/styles/site.css', 'src/styles/tokens.css', 'src/styles/base.css', 'src/scripts/site.js', 'src/scripts/fx.js', 'public/admin/index.html'];
+const need = ['content.json', 'src/styles/site.css', 'src/styles/tokens.css', 'src/styles/base.css', 'src/scripts/site.js', 'src/scripts/fx.js', 'src/scripts/motion.js', 'public/admin/index.html'];
 const missing = need.filter((f) => !fs.existsSync(p(f)));
 if (missing.length) { console.error('Missing files: ' + missing.join(', ') + '. Upload them to the repository, keeping the folder names.'); process.exit(1); }
 const r = (f) => fs.readFileSync(p(f), 'utf8');
@@ -153,6 +153,7 @@ function footer(lang) {
 <div><h2 class="foot__h">${esc(t.fContact)}</h2><ul><li><a href="${TEL}">${esc(DATA.phone)}</a></li><li><a href="${WA}">WhatsApp</a></li><li><a href="mailto:info@fixpoint.li">info@fixpoint.li</a></li><li>Eschen, Liechtenstein</li></ul></div>
 <div><h2 class="foot__h">${esc(t.fLegal)}</h2><ul><li><a href="/impressum">${esc(t.imp)}</a></li><li><a href="/datenschutz">${esc(t.dp)}</a></li></ul></div>
 </div>
+<div class="run" aria-hidden="true" data-run><div class="run__track">${[0, 1, 2].map(() => `<span class="run__item"><b>fixpoint</b><i>${esc(t.run)}</i></span>`).join('')}</div></div>
 <div class="container foot__base">
 <p>© ${YEAR} FixPoint, Eschen, Liechtenstein</p>
 </div>
@@ -271,7 +272,12 @@ function home(lang) {
   const words = String(t.h1a).trim().split(/\s+/);
   const verb = words.pop();
   const lead = t.rows.slice(0, 2);
-  const svc = t.svc.map((x, i) => `<li><a href="${PAGES.svc[lang]}#svc-${i + 1}">${esc(x.a)}</a></li>`).join('');
+  // brands for the moving strip, from the picker's device list
+  const brands = [];
+  Object.entries(DATA.devices).forEach(([d, x]) => Object.keys(x.b).forEach((b) => { if (!/andere|other/i.test(b) && !brands.some((y) => y[0] === b)) brands.push([b, d]); }));
+  // the services list opens row by row as it scrolls through the middle of the screen
+  const SVC_ICON = ['phone', 'phone', 'phone', 'phone', 'phone', 'laptop', 'pc', 'pc', 'laptop', 'laptop', 'pc'];
+  const svc = t.svc.map((x, i) => `<li class="acc"><a class="acc__head" href="${PAGES.svc[lang]}#svc-${i + 1}"><span class="acc__n">${String(i + 1).padStart(2, '0')}</span><span class="acc__t">${esc(x.a)}</span><span class="acc__arrow" aria-hidden="true">↗</span></a><div class="acc__body"><div><span class="acc__ic" aria-hidden="true">${icon(SVC_ICON[i] || 'phone', 28)}</span><p>${esc(x.b)}</p></div></div></li>`).join('');
   const li = DATA.places.filter((x) => !isCH(x)), ch = DATA.places.filter(isCH);
   const body = `<section class="hero" aria-labelledby="hero-h">
 <div class="hero__bg blueprint" aria-hidden="true"></div>
@@ -282,8 +288,12 @@ function home(lang) {
 <div class="actions"><a class="btn btn--primary" href="#geraet">${esc(t.heroA)}</a><a class="btn btn--secondary" href="${TEL}">${icon('call', 20)}<span>${esc(t.heroB)}</span></a></div>
 ${lead.length ? `<dl class="readouts">${lead.map((x) => `<div><dt>${esc(x.a)}</dt><dd>${esc(x.b)}</dd></div>`).join('')}</dl>` : ''}
 </div>
-<div class="hero__visual" aria-hidden="true"><div class="hero__float">${deviceCore('phone', 'device--hero')}</div></div>
+<div class="hero__visual" aria-hidden="true"><div class="hero__float">${deviceCore('phone', 'device--hero')}</div><div class="glass"><span class="glass__dot"></span><span><b>${esc(t.glassK)}</b>${esc(t.glassV)}</span></div></div>
 </div>
+</section>
+
+<section class="mq" aria-label="${esc(t.mqL)}">
+<div class="mq__track">${[0, 1].map((k) => `<ul class="mq__list"${k ? ' aria-hidden="true"' : ''}>${brands.map(([b, d]) => `<li>${icon(d, 18)}<span>${esc(b)}</span></li>`).join('')}</ul>`).join('')}</div>
 </section>
 
 <section class="section section--s intro" aria-labelledby="intro-h">
@@ -310,7 +320,7 @@ ${picker(lang)}
 <h2 id="svc-h">${esc(t.svcH)}</h2>
 <a class="more" href="${PAGES.svc[lang]}">${esc(t.moreSvc)}</a>
 </div>
-<div class="container"><ol class="idx">${svc}</ol></div>
+<div class="container"><ol class="accs" data-accs>${svc}</ol></div>
 </section>
 
 
@@ -487,7 +497,7 @@ for (const [pkg, f] of FONTS) {
   out('fonts/' + f, fs.readFileSync(src));
 }
 out('assets/site.css', css());
-out('assets/site.js', r('src/scripts/site.js') + '\n' + r('src/scripts/fx.js'));
+out('assets/site.js', r('src/scripts/site.js') + '\n' + r('src/scripts/fx.js') + '\n' + r('src/scripts/motion.js'));
 let count = 0;
 for (const k of Object.keys(PAGES)) for (const lang of LANGS) {
   const html = BUILDERS[k](lang);

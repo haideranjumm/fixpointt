@@ -516,7 +516,11 @@
         }
       ],
       "quote": "Angebot anfragen",
-      "quoteMsg": "Hallo, ich möchte ein Angebot für: "
+      "quoteMsg": "Hallo, ich möchte ein Angebot für: ",
+      "mqL": "Marken, die wir reparieren",
+      "glassK": "Hausbesuch",
+      "glassV": "In ganz Liechtenstein kostenlos",
+      "run": "Handy & Laptop Reparatur · Liechtenstein · Sargans · Buchs"
     },
     "en": {
       "nav1": "Services",
@@ -800,7 +804,11 @@
         }
       ],
       "quote": "Get a quote",
-      "quoteMsg": "Hello, I would like a quote for: "
+      "quoteMsg": "Hello, I would like a quote for: ",
+      "mqL": "Brands we repair",
+      "glassK": "Home visit",
+      "glassV": "Free anywhere in Liechtenstein",
+      "run": "Phone & Laptop Repair · Liechtenstein · Sargans · Buchs"
     }
   }
 }
