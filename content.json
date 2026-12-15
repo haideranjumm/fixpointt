@@ -13,7 +13,12 @@
     "Gamprin",
     "Ruggell",
     "Sargans (CH)",
-    "Buchs SG (CH)"
+    "Buchs SG (CH)",
+    "Feldkirch (AT)",
+    "Frastanz (AT)",
+    "Rankweil (AT)",
+    "Göfis (AT)",
+    "Meiningen (AT)"
   ],
   "fix": {
     "screen": [
@@ -243,8 +248,8 @@
       "cta": "Termin anfragen",
       "h1a": "Wir reparieren",
       "h1b": "bei dir zu Hause.",
-      "heroLine": "Display, Akku, langsamer Laptop oder Viren: Wir kommen zu dir nach Hause, in Liechtenstein, Sargans und Buchs. Den Preis kennst du, bevor wir anfangen.",
-      "sub": "Display, Akku, Ladebuchse, Wasserschaden, langsamer Laptop oder verlorene Daten: Wir reparieren Handys, Tablets, Laptops und PCs in Liechtenstein, Sargans und Buchs, bei dir zu Hause oder per Abholung.",
+      "heroLine": "Display, Akku, langsamer Laptop oder Viren: Wir kommen zu dir nach Hause, in Liechtenstein, Sargans, Buchs und Feldkirch. Den Preis kennst du, bevor wir anfangen.",
+      "sub": "Display, Akku, Ladebuchse, Wasserschaden, langsamer Laptop oder verlorene Daten: Wir reparieren Handys, Tablets, Laptops und PCs in Liechtenstein, Sargans, Buchs und Feldkirch, bei dir zu Hause oder per Abholung.",
       "heroA": "Reparatur anfragen",
       "heroB": "Jetzt anrufen",
       "tdP": "Scroll weiter: So sieht eine Display-Reparatur von innen aus.",
@@ -264,13 +269,13 @@
       "fLegal": "Rechtliches",
       "photos": "Fotos",
       "tHome": "Handy & Laptop Reparatur Liechtenstein | Hausbesuch | FixPoint",
-      "dHome": "Handy-, Laptop- und PC-Reparatur bei dir zu Hause in Liechtenstein, Sargans und Buchs SG. Hausbesuch in Liechtenstein kostenlos, Preis vorab.",
+      "dHome": "Handy-, Laptop- und PC-Reparatur bei dir zu Hause in Liechtenstein, Sargans, Buchs SG und Feldkirch. Hausbesuch in Liechtenstein kostenlos, Preis vorab.",
       "tSvc": "Handy, iPhone & Laptop Reparatur: Leistungen | FixPoint",
       "dSvc": "iPhone- und Samsung-Display, Akku, Ladebuchse, Wasserschaden, Laptop- und PC-Reparatur, Viren und Datenrettung. Mit Hausbesuch in Liechtenstein.",
       "tPrice": "Preise für Handy- und Laptop-Reparatur | FixPoint Liechtenstein",
       "dPrice": "Klare Preise: Diagnose CHF 29, Hausbesuch in Liechtenstein kostenlos, Anfahrt Sargans und Buchs CHF 25. Für jede Reparatur ein verbindliches Angebot vorab.",
-      "tArea": "Hausbesuch in Liechtenstein, Sargans & Buchs | FixPoint",
-      "dArea": "Handy-, Laptop- und PC-Reparatur bei dir zu Hause in allen elf Gemeinden Liechtensteins sowie in Sargans und Buchs SG. Hausbesuch in Liechtenstein kostenlos.",
+      "tArea": "Hausbesuch Liechtenstein, Sargans, Buchs, Feldkirch | FixPoint",
+      "dArea": "Handy-, Laptop- und PC-Reparatur bei dir zu Hause: ganz Liechtenstein, Sargans, Buchs SG, Feldkirch und Umgebung. Hausbesuch in Liechtenstein kostenlos.",
       "tFaq": "Fragen zur Handy- & Laptop-Reparatur | FixPoint",
       "dFaq": "Was kostet ein iPhone-Display, wie lange dauert ein Akkutausch, was tun bei Wasserschaden? Antworten zur Reparatur mit Hausbesuch in Liechtenstein.",
       "bens": [
@@ -387,6 +392,10 @@
           "b": "CHF 25"
         },
         {
+          "a": "Anfahrt Feldkirch & Vorarlberg (AT)",
+          "b": ""
+        },
+        {
           "a": "Handy-Display Austausch (inkl. Teil)",
           "b": ""
         },
@@ -421,7 +430,7 @@
       ],
       "priceNote": "Reparaturpreise hängen von Modell und Ersatzteil ab. Schick uns Gerät und Problem, dann bekommst du ein verbindliches Angebot, bevor wir anfangen.",
       "areaH": "Wo wir unterwegs sind",
-      "areaP": "Wir kommen in alle elf Gemeinden Liechtensteins sowie nach Sargans und Buchs SG. Der Hausbesuch in Liechtenstein ist kostenlos.",
+      "areaP": "Wir kommen in alle elf Gemeinden Liechtensteins, nach Sargans und Buchs SG sowie nach Feldkirch und Umgebung in Vorarlberg. Der Hausbesuch in Liechtenstein ist kostenlos, ausserhalb gilt eine kleine Anfahrtspauschale.",
       "faqH": "Häufige Fragen",
       "faq": [
         {
@@ -457,6 +466,10 @@
           "b": "Ja. Neben ganz Liechtenstein reparieren wir auch in Sargans und Buchs SG vor Ort, für eine kleine Anfahrtspauschale."
         },
         {
+          "a": "Kommt ihr auch nach Feldkirch und Vorarlberg?",
+          "b": "Ja. In Feldkirch und Umgebung, also Tisis, Tosters, Nofels, Gisingen, Frastanz, Rankweil, Göfis und Meiningen, kommen wir für eine kleine Anfahrtspauschale zu dir. Den genauen Betrag nennen wir dir vorab mit dem Angebot."
+        },
+        {
           "a": "Repariert ihr auch MacBooks und Gaming-PCs?",
           "b": "Ja: MacBook Air und Pro, Windows-Laptops von Lenovo, HP, Dell, Asus und Acer sowie Desktop- und Gaming-PCs."
         }
@@ -475,7 +488,7 @@
       "h1k": "Handy-, Laptop- & PC-Reparatur in Liechtenstein",
       "h1Svc": "Handy-, iPhone- & Laptop-Reparatur: unsere Leistungen",
       "h1Price": "Preise für Handy-, iPhone- & Laptop-Reparatur",
-      "h1Area": "Reparatur mit Hausbesuch in Liechtenstein, Sargans & Buchs",
+      "h1Area": "Reparatur mit Hausbesuch in Liechtenstein, Sargans, Buchs & Feldkirch",
       "h1Faq": "Fragen zur Handy- & Laptop-Reparatur in Liechtenstein",
       "introH": "Reparatur bei dir zu Hause statt Warten im Laden",
       "townsH": "Handy & Laptop Reparatur in deiner Gemeinde",
@@ -489,8 +502,8 @@
           "b": "Dein Laptop ist langsam, wird heiss oder startet nicht mehr? Wir reinigen Lüfter, rüsten SSD und RAM auf, entfernen Viren und richten Windows oder macOS neu ein, bei dir zu Hause oder per Abholung."
         },
         {
-          "a": "Liechtenstein, Sargans & Buchs",
-          "b": "Wir sind in allen elf Gemeinden Liechtensteins unterwegs, der Hausbesuch ist dort kostenlos. In Sargans und Buchs SG kommen wir für eine kleine Anfahrtspauschale vorbei."
+          "a": "Liechtenstein, Schweiz & Vorarlberg",
+          "b": "Wir sind in allen elf Gemeinden Liechtensteins unterwegs, der Hausbesuch ist dort kostenlos. Nach Sargans, Buchs SG und Feldkirch kommen wir für eine kleine Anfahrtspauschale."
         }
       ],
       "towns": [
@@ -513,6 +526,10 @@
         {
           "a": "Buchs SG",
           "b": "Auch in Buchs SG reparieren wir Handys, Laptops und PCs bei dir zu Hause oder im Büro. Gerade bei Geschäfts-Laptops sparst du so Weg und Ausfallzeit."
+        },
+        {
+          "a": "Feldkirch & Vorarlberg",
+          "b": "Feldkirch liegt gleich hinter der Grenze. In Feldkirch mit Tisis, Tosters, Nofels und Gisingen sowie in Frastanz, Rankweil, Göfis und Meiningen reparieren wir Handys, Laptops und PCs bei dir zu Hause, für eine kleine Anfahrtspauschale."
         }
       ],
       "quote": "Angebot anfragen",
@@ -520,7 +537,79 @@
       "mqL": "Marken, die wir reparieren",
       "glassK": "Hausbesuch",
       "glassV": "In ganz Liechtenstein kostenlos",
-      "run": "Handy & Laptop Reparatur · Liechtenstein · Sargans · Buchs"
+      "run": "Handy & Laptop Reparatur · Liechtenstein · Sargans · Buchs · Feldkirch",
+      "areaAT": "Österreich (Vorarlberg)",
+      "locH": "Reparatur in deiner Region",
+      "fkName": "Feldkirch & Vorarlberg",
+      "fkT": "Handy & Laptop Reparatur Feldkirch | Hausbesuch | FixPoint",
+      "fkD": "Handy-, Laptop- und PC-Reparatur bei dir zu Hause in Feldkirch, Frastanz, Rankweil, Göfis und Meiningen. Display, Akku, Viren, Daten. Angebot vorab.",
+      "fkH1": "Handy & Laptop Reparatur in Feldkirch und Umgebung",
+      "fkP": "Gesprungenes Display, schwacher Akku, langsamer Laptop oder Viren: Wir kommen aus Liechtenstein zu dir nach Feldkirch, Frastanz, Rankweil, Göfis oder Meiningen und reparieren bei dir zu Hause.",
+      "fkWhyH": "Reparatur mit Hausbesuch in Feldkirch",
+      "fkWhy": [
+        {
+          "a": "Kurzer Weg über die Grenze",
+          "b": "Von Eschen aus sind wir schnell in Feldkirch. Für Feldkirch und Umgebung verrechnen wir eine kleine Anfahrtspauschale, die du vorab kennst."
+        },
+        {
+          "a": "Handy, Tablet, Laptop und PC",
+          "b": "iPhone- und Samsung-Display, Akku, Ladebuchse, Wasserschaden, Laptop-Reinigung, SSD- und RAM-Upgrade, Virenentfernung und Datenübertragung, bei dir zu Hause oder per Abholung."
+        },
+        {
+          "a": "Preis vor Beginn",
+          "b": "Schick uns per WhatsApp dein Gerät und das Problem. Du bekommst ein verbindliches Angebot, bevor wir anfangen. Die Diagnose wird bei einer Reparatur angerechnet."
+        }
+      ],
+      "fkTownsH": "Orte in Vorarlberg",
+      "fkFaq": [
+        {
+          "a": "Was kostet die Anfahrt nach Feldkirch?",
+          "b": "Für Feldkirch und Umgebung verrechnen wir eine kleine Anfahrtspauschale. Den genauen Betrag nennen wir dir vorab zusammen mit dem Angebot."
+        },
+        {
+          "a": "Kommt ihr auch nach Rankweil, Frastanz oder Göfis?",
+          "b": "Ja. Neben Feldkirch mit Tisis, Tosters, Nofels und Gisingen kommen wir auch nach Frastanz, Rankweil, Göfis und Meiningen. Für andere Orte in Vorarlberg frag uns einfach per WhatsApp."
+        },
+        {
+          "a": "Muss ich mein Gerät zu euch bringen?",
+          "b": "Nein. Wir reparieren bei dir zu Hause oder im Büro. Muss ein Teil bestellt werden, holen wir das Gerät auf Wunsch ab und bringen es repariert zurück."
+        }
+      ],
+      "bsName": "Buchs SG & Sargans",
+      "bsT": "Handy & Laptop Reparatur Buchs SG & Sargans | FixPoint",
+      "bsD": "Handy-, Laptop- und PC-Reparatur bei dir zu Hause in Buchs SG und Sargans. Display, Akku, Viren, Datenrettung. Kleine Anfahrtspauschale, Angebot vorab.",
+      "bsH1": "Handy & Laptop Reparatur in Buchs SG und Sargans",
+      "bsP": "Display, Akku, Ladebuchse, langsamer Laptop oder Viren: Wir kommen aus Liechtenstein zu dir nach Buchs SG und Sargans und reparieren bei dir zu Hause oder im Büro.",
+      "bsWhyH": "Reparatur mit Hausbesuch in Buchs und Sargans",
+      "bsWhy": [
+        {
+          "a": "Gleich über den Rhein",
+          "b": "Von Eschen aus sind wir schnell in Buchs SG und Sargans. Für die Anfahrt verrechnen wir eine kleine Pauschale, die du vorab kennst."
+        },
+        {
+          "a": "Handy, Tablet, Laptop und PC",
+          "b": "Display- und Akku-Tausch für iPhone und Samsung, Ladebuchse, Wasserschaden, langsame Laptops und PCs, Viren und Datenübertragung, alles bei dir vor Ort."
+        },
+        {
+          "a": "Auch für Firmen",
+          "b": "Der Geschäfts-Laptop streikt? Wir kommen ins Büro, richten Geräte, WLAN, Drucker und E-Mail ein und sparen dir Weg und Ausfallzeit."
+        }
+      ],
+      "bsTownsH": "Orte in der Schweiz",
+      "bsFaq": [
+        {
+          "a": "Was kostet die Anfahrt nach Buchs SG oder Sargans?",
+          "b": "Die Anfahrtspauschale für Buchs SG und Sargans steht in unserer Preisliste. Den Gesamtpreis nennen wir dir vorab mit dem Angebot."
+        },
+        {
+          "a": "Repariert ihr auch Geräte von Firmen?",
+          "b": "Ja. Wir kommen ins Büro, reparieren Laptops und PCs und helfen bei WLAN, Druckern und E-Mail-Konten."
+        },
+        {
+          "a": "Muss ich mein Gerät zu euch bringen?",
+          "b": "Nein. Wir reparieren bei dir zu Hause oder im Büro. Muss ein Teil bestellt werden, holen wir das Gerät auf Wunsch ab und bringen es repariert zurück."
+        }
+      ]
     },
     "en": {
       "nav1": "Services",
@@ -531,8 +620,8 @@
       "cta": "Book a visit",
       "h1a": "We repair",
       "h1b": "it at your place.",
-      "heroLine": "Screen, battery, slow laptop or viruses: we come to your home in Liechtenstein, Sargans and Buchs. You know the price before we start.",
-      "sub": "Screen, battery, charging port, water damage, a slow laptop or lost data: we repair phones, tablets, laptops and PCs in Liechtenstein, Sargans and Buchs, at your home or with pick-up.",
+      "heroLine": "Screen, battery, slow laptop or viruses: we come to your home in Liechtenstein, Sargans, Buchs and Feldkirch. You know the price before we start.",
+      "sub": "Screen, battery, charging port, water damage, slow laptop or lost data: we repair phones, tablets, laptops and PCs in Liechtenstein, Sargans, Buchs and Feldkirch, at your home or by pickup.",
       "heroA": "Request a repair",
       "heroB": "Call now",
       "tdP": "Keep scrolling to see what a screen repair looks like inside.",
@@ -552,13 +641,13 @@
       "fLegal": "Legal",
       "photos": "Photos",
       "tHome": "Phone & Laptop Repair at Home in Liechtenstein | FixPoint",
-      "dHome": "Phone, laptop and PC repair at your home in Liechtenstein, Sargans and Buchs SG. Free home visits in Liechtenstein, price up front.",
+      "dHome": "Phone, laptop and PC repair at your home in Liechtenstein, Sargans, Buchs SG and Feldkirch. Free home visits in Liechtenstein, price agreed up front.",
       "tSvc": "Phone, iPhone & Laptop Repair Services | FixPoint",
       "dSvc": "iPhone and Samsung screens, batteries, charging ports, water damage, laptop and PC repair, viruses and data recovery. Home visits in Liechtenstein.",
       "tPrice": "Phone and Laptop Repair Prices | FixPoint Liechtenstein",
       "dPrice": "Clear prices: diagnosis CHF 29, free home visits in Liechtenstein, travel to Sargans and Buchs CHF 25. A firm quote up front for every repair.",
-      "tArea": "Home Repairs in Liechtenstein, Sargans & Buchs | FixPoint",
-      "dArea": "Phone, laptop and PC repair at your home in all eleven municipalities of Liechtenstein and in Sargans and Buchs SG. Free home visits in Liechtenstein.",
+      "tArea": "Home Repairs: Liechtenstein, Sargans, Buchs, Feldkirch | FixPoint",
+      "dArea": "Phone, laptop and PC repair at your home: all of Liechtenstein, Sargans, Buchs SG, Feldkirch and nearby. Home visits in Liechtenstein are free.",
       "tFaq": "Phone & Laptop Repair Questions | FixPoint",
       "dFaq": "What does an iPhone screen cost, how long does a battery swap take, what to do after water damage? Answers about repairs with home visits in Liechtenstein.",
       "bens": [
@@ -675,6 +764,10 @@
           "b": "CHF 25"
         },
         {
+          "a": "Travel to Feldkirch & Vorarlberg (AT)",
+          "b": ""
+        },
+        {
           "a": "Phone screen replacement (incl. part)",
           "b": ""
         },
@@ -709,7 +802,7 @@
       ],
       "priceNote": "Repair prices depend on the model and the part. Send us your device and the problem and you get a firm quote before we start.",
       "areaH": "Where we work",
-      "areaP": "We visit all eleven municipalities of Liechtenstein as well as Sargans and Buchs SG. Home visits in Liechtenstein are free.",
+      "areaP": "We come to all eleven municipalities of Liechtenstein, to Sargans and Buchs SG, and to Feldkirch and nearby towns in Vorarlberg. Home visits in Liechtenstein are free; elsewhere a small travel fee applies.",
       "faqH": "Common questions",
       "faq": [
         {
@@ -745,6 +838,10 @@
           "b": "Yes. Besides all of Liechtenstein, we also repair on site in Sargans and Buchs SG, for a small travel fee."
         },
         {
+          "a": "Do you also come to Feldkirch and Vorarlberg?",
+          "b": "Yes. In Feldkirch and nearby, that is Tisis, Tosters, Nofels, Gisingen, Frastanz, Rankweil, Göfis and Meiningen, we come to you for a small travel fee. We tell you the exact amount up front with the quote."
+        },
+        {
           "a": "Do you also repair MacBooks and gaming PCs?",
           "b": "Yes: MacBook Air and Pro, Windows laptops from Lenovo, HP, Dell, Asus and Acer, and desktop and gaming PCs."
         }
@@ -763,7 +860,7 @@
       "h1k": "Phone, laptop & PC repair in Liechtenstein",
       "h1Svc": "Phone, iPhone & laptop repair: our services",
       "h1Price": "Prices for phone, iPhone & laptop repair",
-      "h1Area": "Repairs at your home in Liechtenstein, Sargans & Buchs",
+      "h1Area": "Home repairs in Liechtenstein, Sargans, Buchs & Feldkirch",
       "h1Faq": "Questions about phone & laptop repair in Liechtenstein",
       "introH": "Repairs at your home instead of waiting in a shop",
       "townsH": "Phone & laptop repair in your town",
@@ -777,8 +874,8 @@
           "b": "Is your laptop slow, running hot or not starting? We clean fans, upgrade SSD and RAM, remove viruses and reinstall Windows or macOS, at your home or with pick-up."
         },
         {
-          "a": "Liechtenstein, Sargans & Buchs",
-          "b": "We cover all eleven municipalities of Liechtenstein, where home visits are free. In Sargans and Buchs SG we come by for a small travel fee."
+          "a": "Liechtenstein, Switzerland & Vorarlberg",
+          "b": "We cover all eleven municipalities of Liechtenstein, where home visits are free. We come to Sargans, Buchs SG and Feldkirch for a small travel fee."
         }
       ],
       "towns": [
@@ -801,6 +898,10 @@
         {
           "a": "Buchs SG",
           "b": "In Buchs SG we also repair phones, laptops and PCs at your home or office. For business laptops that saves you the trip and the downtime."
+        },
+        {
+          "a": "Feldkirch & Vorarlberg",
+          "b": "Feldkirch is just across the border. In Feldkirch with Tisis, Tosters, Nofels and Gisingen, and in Frastanz, Rankweil, Göfis and Meiningen, we repair phones, laptops and PCs at your home for a small travel fee."
         }
       ],
       "quote": "Get a quote",
@@ -808,7 +909,79 @@
       "mqL": "Brands we repair",
       "glassK": "Home visit",
       "glassV": "Free anywhere in Liechtenstein",
-      "run": "Phone & Laptop Repair · Liechtenstein · Sargans · Buchs"
+      "run": "Phone & Laptop Repair · Liechtenstein · Sargans · Buchs · Feldkirch",
+      "areaAT": "Austria (Vorarlberg)",
+      "locH": "Repair in your region",
+      "fkName": "Feldkirch & Vorarlberg",
+      "fkT": "Phone & Laptop Repair Feldkirch | Home Visits | FixPoint",
+      "fkD": "Phone, laptop and PC repair at your home in Feldkirch, Frastanz, Rankweil, Göfis and Meiningen. Screens, batteries, viruses, data. Quote up front.",
+      "fkH1": "Phone & laptop repair in Feldkirch and nearby",
+      "fkP": "Cracked screen, weak battery, slow laptop or viruses: we come from Liechtenstein to your home in Feldkirch, Frastanz, Rankweil, Göfis or Meiningen and repair it there.",
+      "fkWhyH": "Home repairs in Feldkirch",
+      "fkWhy": [
+        {
+          "a": "Just across the border",
+          "b": "From Eschen we reach Feldkirch quickly. For Feldkirch and nearby towns we charge a small travel fee, which you know up front."
+        },
+        {
+          "a": "Phones, tablets, laptops and PCs",
+          "b": "iPhone and Samsung screens, batteries, charging ports, water damage, laptop cleaning, SSD and RAM upgrades, virus removal and data transfer, at your home or by pickup."
+        },
+        {
+          "a": "Price before we start",
+          "b": "Send us your device and the problem on WhatsApp. You get a firm quote before we start. The diagnosis is credited if you go ahead with the repair."
+        }
+      ],
+      "fkTownsH": "Towns in Vorarlberg",
+      "fkFaq": [
+        {
+          "a": "How much is the travel fee to Feldkirch?",
+          "b": "For Feldkirch and nearby towns we charge a small travel fee. We tell you the exact amount up front, together with the quote."
+        },
+        {
+          "a": "Do you also come to Rankweil, Frastanz or Göfis?",
+          "b": "Yes. Besides Feldkirch with Tisis, Tosters, Nofels and Gisingen, we also come to Frastanz, Rankweil, Göfis and Meiningen. For other towns in Vorarlberg, just ask us on WhatsApp."
+        },
+        {
+          "a": "Do I have to bring my device to you?",
+          "b": "No. We repair at your home or office. If a part has to be ordered, we can pick the device up and bring it back repaired."
+        }
+      ],
+      "bsName": "Buchs SG & Sargans",
+      "bsT": "Phone & Laptop Repair Buchs SG & Sargans | FixPoint",
+      "bsD": "Phone, laptop and PC repair at your home in Buchs SG and Sargans. Screens, batteries, viruses, data recovery. Small travel fee, quote up front.",
+      "bsH1": "Phone & laptop repair in Buchs SG and Sargans",
+      "bsP": "Screen, battery, charging port, slow laptop or viruses: we come from Liechtenstein to your home or office in Buchs SG and Sargans and repair it there.",
+      "bsWhyH": "Home repairs in Buchs and Sargans",
+      "bsWhy": [
+        {
+          "a": "Just across the Rhine",
+          "b": "From Eschen we reach Buchs SG and Sargans quickly. We charge a small travel fee, which you know up front."
+        },
+        {
+          "a": "Phones, tablets, laptops and PCs",
+          "b": "Screen and battery replacement for iPhone and Samsung, charging ports, water damage, slow laptops and PCs, viruses and data transfer, all on site."
+        },
+        {
+          "a": "For businesses too",
+          "b": "Work laptop playing up? We come to your office, set up devices, Wi-Fi, printers and email, and save you the trip and the downtime."
+        }
+      ],
+      "bsTownsH": "Towns in Switzerland",
+      "bsFaq": [
+        {
+          "a": "How much is the travel fee to Buchs SG or Sargans?",
+          "b": "The travel fee for Buchs SG and Sargans is in our price list. We tell you the total price up front with the quote."
+        },
+        {
+          "a": "Do you repair devices for businesses?",
+          "b": "Yes. We come to your office, repair laptops and PCs and help with Wi-Fi, printers and email accounts."
+        },
+        {
+          "a": "Do I have to bring my device to you?",
+          "b": "No. We repair at your home or office. If a part has to be ordered, we can pick the device up and bring it back repaired."
+        }
+      ]
     }
   }
 }

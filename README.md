@@ -28,3 +28,9 @@ Then redeploy once so the variables apply.
 - `api/save.js` - the save function (checks the password, validates, commits to GitHub)
 
 Keep the folder structure when uploading (drag the folders `api`, `src` and `public` into GitHub's upload page, plus the files in the root).
+
+## Places and local pages
+
+Places in `content.json` (and /admin, Areas) carry a country tag: no tag means Liechtenstein, `(CH)` Switzerland, `(AT)` Austria, for example `Sargans (CH)` or `Feldkirch (AT)`. The service area page lists them by country, and Google's business data names the country.
+
+There are two local pages for searches outside Liechtenstein: `/reparatur-feldkirch` (Feldkirch and Vorarlberg) and `/reparatur-buchs-sargans` (Buchs SG and Sargans), each with an English version. Their texts are the `fk*` and `bs*` fields in /admin, All texts. Their town lists come from the places with `(AT)` or `(CH)`, and their travel price from the price row that names Feldkirch/Vorarlberg or Sargans/Buchs.
