@@ -28,3 +28,14 @@ Then redeploy once so the variables apply.
 - `api/save.js` - the save function (checks the password, validates, commits to GitHub)
 
 Keep the folder structure when uploading (drag the folders `api`, `src` and `public` into GitHub's upload page, plus the files in the root).
+
+## Photos
+
+`public/img/` holds photos in the public domain (CC0 or Public Domain Mark), found through Openverse, so no credit line is needed on the site. They are cropped to 4:3, toned slightly to the brand and saved as WebP at 640 and 960 px. Captions and alt texts are in `PHOTOS` in `build.js`. To replace one with your own photo, save it under the same names (`name-640.webp`, `name-960.webp`).
+
+| File | Source | Licence |
+|---|---|---|
+| vaduz-castle | flickr.com/photos (Schloss Vaduz, by pom'.) id 31160728860 | Public Domain Mark |
+| balzers | flickr.com/photos (Balzers, by crash71100) id 52115767411 | CC0 |
+| laptop-repair | flickr.com/photos (Reading Repair Cafe, by karenblakeman) id 52174466611 | CC0 |
+| phone-board-repair | flickr.com/photos (line_focus_itek3, by vijayingarsal) id 24729452326 | Public Domain Mark |
