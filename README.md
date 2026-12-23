@@ -36,3 +36,9 @@ Places in `content.json` (and /admin, Areas) carry a country tag: no tag means L
 There are two local pages for searches outside Liechtenstein: `/reparatur-feldkirch` (Feldkirch and Vorarlberg) and `/reparatur-buchs-sargans` (Buchs SG and Sargans), each with an English version. Their texts are the `fk*` and `bs*` fields in /admin, All texts. Their town lists come from the places with `(AT)` or `(CH)`, and their travel price from the price row that names Feldkirch/Vorarlberg or Sargans/Buchs.
 
 There are also three device pages for searches like "iPhone Reparatur Liechtenstein": `/iphone-reparatur`, `/laptop-reparatur` and `/pc-reparatur`, each with an English version. Their texts are the `ip*`, `lt*` and `pc*` fields in /admin, All texts. The first, sixth and seventh services on the home and services pages link to them.
+
+## Other search engines (IndexNow)
+
+After each production deploy on Vercel, the GitHub workflow `.github/workflows/indexnow.yml` runs `scripts/indexnow.mjs`. It sends every URL in the live sitemap to IndexNow, which passes them on to Bing (and so DuckDuckGo, Ecosia, Yahoo, ChatGPT search), Yandex, Seznam and Naver. Google does not use IndexNow; it reads the sitemap itself.
+
+The key is the file `public/<32 hex characters>.txt`, served at `https://fixpoint.li/<key>.txt`. Keep it there: if it is removed, the search engines reject the pings. To check a run, open the repository on GitHub, Actions, IndexNow; it can also be started by hand there (Run workflow). To test without sending anything: `SITE=https://fixpoint.li node scripts/indexnow.mjs --dry-run`.
