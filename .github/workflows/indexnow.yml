@@ -1,13 +1,14 @@
 # After Vercel finishes a production deploy, tell Bing and other IndexNow search engines about the pages.
 name: IndexNow
+# Vercel reports each deploy as a commit status named "Vercel"; a successful one on main is the live site.
 on:
-  deployment_status:
+  status:
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   ping:
-    if: github.event_name == 'workflow_dispatch' || (github.event.deployment_status.state == 'success' && contains(fromJSON('["Production","production"]'), github.event.deployment.environment))
+    if: github.event_name == 'workflow_dispatch' || (github.event.state == 'success' && startsWith(github.event.context, 'Vercel') && contains(github.event.branches.*.name, 'main'))
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
